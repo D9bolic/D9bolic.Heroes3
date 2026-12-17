@@ -17,13 +17,13 @@ namespace Heroes.Core.Events
     [EventChannelAttribute("Render")]
     public class ComponentRenderEvent
     {
-        public IComponent component;
+        public IComponent Component { get; init; }
     }
 
     [EventChannelAttribute("Render")]
     public class ConductorOpenedEvent
     {
-        public IConductor conductor;
+        public IConductor Conductor { get; init; }
     }
 
     [EventChannelAttribute("Render")]

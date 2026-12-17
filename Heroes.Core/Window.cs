@@ -17,7 +17,7 @@ namespace Heroes.Core
 
         protected Queue<IConductor> conductors = new Queue<IConductor>();
 
-        public IConductor? Conductor { get; protected set; };
+        public IConductor? Conductor { get; protected set; }
 
         protected Window(IEventBus eventBus)
         {
@@ -29,13 +29,13 @@ namespace Heroes.Core
 
         protected abstract void OnComponentRendered(ComponentRenderEvent args);
 
-        private void OnConductorOpened(ConductorOpenedEvent args)
+        protected virtual void OnConductorOpened(ConductorOpenedEvent args)
         {
-            conductors.Enqueue(args.conductor);
-            Conductor = args.conductor;
+            conductors.Enqueue(args.Conductor);
+            Conductor = args.Conductor;
         }
 
-        private void OnConductorClosed(ConductorClosedEvent args)
+        protected virtual void OnConductorClosed(ConductorClosedEvent args)
         {
             conductors.Dequeue();
         }
@@ -44,7 +44,7 @@ namespace Heroes.Core
 
     public interface IConductor
     {
-        Queue<IComponent> GetRenderOrder();
+        Queue<IComponent> GetRenderQueue();
     }
 
     public interface IComponent

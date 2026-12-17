@@ -27,7 +27,7 @@ namespace Gaming.Core
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(chanel, type);
+            var subscription = new Subscription(channel, type);
             if (_handlers.TryGetValue(subscription, out var handlers))
             {
                 foreach (var handler in handlers)
@@ -43,21 +43,20 @@ namespace Gaming.Core
             }
         }
 
-        public void Subscribe<TEvent>(string chanel, Action<TEvent> handler)
+        public void Subscribe<TEvent>(Action<TEvent> handler)
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(chanel, type);
-            handlers = _handlers.GetOrAdd(subscription, x => new List<Delegate>());
-
+            var subscription = new Subscription(channel, type);
+            var handlers = _handlers.GetOrAdd(subscription, x => new List<Delegate>());
             handlers.Add(handler);
         }
 
-        public void UnSubscribe<TEvent>(string chanel, Action<TEvent> handler)
+        public void UnSubscribe<TEvent>(Action<TEvent> handler)
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(chanel, type);
+            var subscription = new Subscription(channel, type);
             if (_handlers.TryGetValue(subscription, out var handlers))
             {
                 handlers.Remove(handler);
