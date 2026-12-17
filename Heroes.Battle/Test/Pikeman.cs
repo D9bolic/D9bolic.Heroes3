@@ -8,7 +8,7 @@ public class Pikeman : IUnit
 
     public string Name => "Pikeman";
 
-    public int Initiative => 10;
+    public int Initiative => 5;
 
     public int HitPoints => 15;
 

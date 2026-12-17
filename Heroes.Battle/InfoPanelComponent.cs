@@ -1,11 +1,12 @@
-﻿using Heroes.Battle.Logic;
+﻿using Heroes.Battle.Logic.Engines;
+using Heroes.Battle.Logic.Stores;
 using Heroes.Core;
 
 namespace Heroes.Battle
 {
     public interface IInfoPanelComponent : IComponent
     {
-        ISelectionAsset Selection { get; }
+        ISelectedAsset Selection { get; }
     }
 
     public class InfoPanelComponent : IInfoPanelComponent
@@ -17,9 +18,9 @@ namespace Heroes.Battle
             this.selectionStore = selectionStore;
         }
 
-        public ISelectionAsset Selection => selectionStore.SelectedAsset ?? new EmptyAsset();
+        public ISelectedAsset Selection => selectionStore.SelectedAsset ?? new EmptyAsset();
 
-        private class EmptyAsset : ISelectionAsset
+        private class EmptyAsset : ISelectedAsset
         {
             public IEnumerable<(string Title, string Text)> Payload => new List<(string Title, string Text)>();
         }

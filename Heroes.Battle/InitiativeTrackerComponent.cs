@@ -1,4 +1,4 @@
-﻿using Heroes.Battle.Logic;
+﻿using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping.Assets;
 using Heroes.Core;
 

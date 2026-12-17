@@ -1,6 +1,8 @@
 ﻿using Gaming.Core;
 using Heroes.Battle;
 using Heroes.Battle.Logic;
+using Heroes.Battle.Logic.Engines;
+using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping;
 using Heroes.Battle.Mapping.Layers;
 using Heroes.Battle.Test;
@@ -10,6 +12,7 @@ using Heroes.UI.Console;
 using Heroes.UI.Console.Render;
 using Heroes.UI.Console.Render.Assets;
 using Heroes.UI.Console.Render.Battle;
+using Heroes.UI.Console.Render.Battle.MapMutators;
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();
@@ -23,6 +26,7 @@ services.AddSingleton<IRender, MapRender>();
 services.AddSingleton<IRender, InformationPanelRender>();
 services.AddSingleton<IRender, InitiativeTrackerRender>();
 
+services.AddSingleton<ICellRenderMutator, AllowanceMutator>();
 services.AddSingleton<ICellRenderMutator, ActiveUnitMutator>();
 services.AddSingleton<ICellRenderMutator, AllyMutator>();
 services.AddSingleton<ICellRenderMutator, EnemyMutator>();
@@ -43,7 +47,8 @@ services.AddSingleton<IBattleStore, BattleStore>();
 
 services.AddSingleton<IMapStore, MapStore>();
 services.AddTransient<IMapLayer, LandscapeLayer>();
-services.AddTransient<IMapLayer, UnitsLayer>();
+services.AddTransient<IMapLayer, UnitsLayer>(); 
+services.AddTransient<IMapLayer, SelectionLayer>();
 
 services.AddTransient<IInfoPanelComponent, InfoPanelComponent>();
 services.AddTransient<IMapComponent, MapComponent>();

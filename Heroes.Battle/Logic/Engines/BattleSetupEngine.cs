@@ -1,12 +1,13 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.Events;
+using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping.Assets;
 using Heroes.Battle.Units.Army;
 using Heroes.Core.Events;
 using Heroes.Core.Units;
 using System.Drawing;
 
-namespace Heroes.Battle.Logic
+namespace Heroes.Battle.Logic.Engines
 {
     public interface IBattleSetupEngine : IBattleEngine
     {

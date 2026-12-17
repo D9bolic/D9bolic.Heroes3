@@ -1,5 +1,7 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.Events;
+using Heroes.Battle.Logic.Engines;
+using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping.Assets;
 using Heroes.Battle.Units.Army;
 using Heroes.Core;

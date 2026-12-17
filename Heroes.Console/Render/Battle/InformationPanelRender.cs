@@ -29,10 +29,10 @@ namespace Heroes.UI.Console.Render.Battle
                 System.Console.ForegroundColor = originColor;
                 var element = asset.Payload.ElementAt(i);
 
-                System.Console.Write(element.Title);
+                System.Console.Write($"{element.Title}:");
                 var currentRow = System.Console.CursorTop;
                 SetCursorPosition(currentCol, currentRow + 1);
-                maxCollumn = Math.Max(maxCollumn, element.Title.Length);
+                maxCollumn = Math.Max(maxCollumn, element.Title.Length + 1);
 
                 System.Console.Write(element.Text);
                 currentRow = System.Console.CursorTop;

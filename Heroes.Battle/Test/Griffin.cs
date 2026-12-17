@@ -8,7 +8,7 @@ public class Griffin : IUnit
 
     public string Name => "Griffin";
 
-    public int Initiative => 8;
+    public int Initiative => 10;
 
     public int HitPoints => 15;
 
@@ -27,7 +27,7 @@ public class Elf : IUnit
 
     public string Name => "Elf";
 
-    public int Initiative => 5;
+    public int Initiative => 4;
 
     public int HitPoints => 15;
 

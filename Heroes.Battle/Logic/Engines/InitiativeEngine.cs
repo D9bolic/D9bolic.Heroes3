@@ -1,11 +1,12 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.Events;
+using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping.Assets;
 using Heroes.Core;
 using Heroes.Core.Events;
-using static Heroes.Battle.Logic.BattleSetupEngine;
+using static Heroes.Battle.Logic.Engines.BattleSetupEngine;
 
-namespace Heroes.Battle.Logic
+namespace Heroes.Battle.Logic.Engines
 {
     public interface IInitiativeEngine : IBattleEngine
     {
@@ -46,23 +47,5 @@ namespace Heroes.Battle.Logic
                 Component = initiativeStore.TrackerComponent,
             });
         }
-    }
-
-    public interface IInitiativeStore
-    {
-        UnitBattleAsset? ActiveUnit { get; set; }
-
-        Queue<UnitBattleAsset> Order { get; set; }
-
-        IInitiativeTrackerComponent TrackerComponent { get; set; }
-    }
-
-    public class InitiativeStore : IInitiativeStore
-    {
-        public UnitBattleAsset ActiveUnit { get; set; }
-
-        public Queue<UnitBattleAsset> Order { get; set; }
-
-        public IInitiativeTrackerComponent TrackerComponent { get; set; }
     }
 }
