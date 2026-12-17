@@ -1,15 +1,18 @@
 ﻿using Heroes.Battle;
 using Heroes.Core;
+using Heroes.UI.Console.Render.Assets;
 
 namespace Heroes.UI.Console.Render.Battle
 {
     internal class InitiativeTrackerRender : ConsoleRenderBase, IRender
     {
         private readonly ISizeStore sizeStore;
+        private readonly IAssetStore assetStore;
 
-        public InitiativeTrackerRender(ISizeStore sizeStore)
+        public InitiativeTrackerRender(ISizeStore sizeStore, IAssetStore assetStore)
         {
             this.sizeStore = sizeStore;
+            this.assetStore = assetStore;
         }
 
         public Type ApplicableType => typeof(IInitiativeTrackerComponent);
@@ -31,7 +34,8 @@ namespace Heroes.UI.Console.Render.Battle
                 System.Console.BackgroundColor = originBackground;
                 System.Console.ForegroundColor = originColor;
                 var element = asset.ElementAt(i);
-                lineLength += element.Unit.Name.Length;
+                var name = $"{element.Unit.Name}({assetStore.ResolveAsset(element.Unit)})";
+                lineLength += name.Length;
                 if (lineLength > sizeStore.Width) 
                 {
                     SetCursorPosition(0, currentRow + 1);
@@ -52,7 +56,7 @@ namespace Heroes.UI.Console.Render.Battle
                     }
                 }
 
-                System.Console.Write(element.Unit.Name);
+                System.Console.Write(name);
                 System.Console.BackgroundColor = originBackground;
                 System.Console.ForegroundColor = originColor;
                 if (i < units - 1)

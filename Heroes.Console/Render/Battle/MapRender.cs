@@ -11,7 +11,6 @@ namespace Heroes.UI.Console.Render.Battle
     {
         private readonly ISizeStore sizeStore;
         private readonly IAssetStore assetStore;
-
         private readonly IEnumerable<ICellRenderMutator> mutators;
 
         public MapRender(ISizeStore sizeStore, IAssetStore assetStore, IEnumerable<ICellRenderMutator> mutators)
