@@ -20,17 +20,7 @@ namespace Heroes.Battle.Mapping.Layers
 
         public void Invoke(ICell[,] Map)
         {
-            var enemyArmy = mapStore.AttackerArmy.Any(x => x == initiativeStore.ActiveUnit)
-                ? mapStore.DefenderArmy
-                : mapStore.AttackerArmy;
-            foreach (var item in selectionStore.AllowedPoint)
-            {
-                var cell = Map[item.X, item.Y];
-                if(cell.Asset is null || enemyArmy.Contains(cell.Asset))
-                {
-                    cell.Mutations.Add(Mutations.Allowed);
-                }
-            }
+            Map[selectionStore.CurrentPoint.X, selectionStore.CurrentPoint.Y].Mutations.Add(Mutations.Selected);
             Next?.Invoke(Map);
         }
     }

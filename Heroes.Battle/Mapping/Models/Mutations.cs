@@ -9,5 +9,7 @@
         Ally,   
         
         Enemy,
+
+        Active,
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.Events;
+using Heroes.Battle.Logic.Engines.SelectionAssets;
 using Heroes.Battle.Logic.Stores;
 using Heroes.Battle.Mapping.Assets;
 using Heroes.Core.Events;
@@ -18,62 +19,136 @@ namespace Heroes.Battle.Logic.Engines
     public class SelectionEngine : ISelectionEngine, IDisposable
     {
         private readonly IEventBus _eventBus;
-        private readonly ISelectionStore SelectionStore;
+        private readonly ISelectionStore selectionStore;
         private readonly IBattleStore battleStore;
 
-        public SelectionEngine(IEventBus eventBus, ISelectionStore SelectionStore)
+        private readonly IMapStore mapStore;
+        private readonly IInitiativeStore initiativeStore;
+
+        public SelectionEngine(IEventBus eventBus,
+            ISelectionStore SelectionStore,
+            IInitiativeStore initiativeStore,
+            IBattleStore battleStore,
+            IMapStore mapStore)
         {
             _eventBus = eventBus;
-            this.SelectionStore = SelectionStore;
+            this.selectionStore = SelectionStore;
             this.battleStore = battleStore;
             _eventBus.Subscribe<UnitActivatedEvent>(OnUserActivated);
+            _eventBus.Subscribe<DirectionSelectedEvent>(OnDirectionSelected);
+            _eventBus.Subscribe<MovementFinishedEvent>(OnMovementFinished);
+            this.mapStore = mapStore;
+            this.initiativeStore = initiativeStore;
         }
 
         public void Dispose()
         {
             _eventBus.UnSubscribe<UnitActivatedEvent>(OnUserActivated);
+            _eventBus.UnSubscribe<DirectionSelectedEvent>(OnDirectionSelected);
+            _eventBus.UnSubscribe<MovementFinishedEvent>(OnMovementFinished);
+        }
+
+        public void OnDirectionSelected(DirectionSelectedEvent args)
+        {
+            var memo = selectionStore.CurrentPoint;
+            switch (args.Direction)
+            {
+                case Direction.Up:
+                    memo.Y--;
+                    break;
+                case Direction.Down:
+                    memo.Y++;
+                    break;
+                case Direction.Left:
+                    memo.X--;
+                    break;
+                case Direction.Right:
+                    memo.X++;
+                    break;
+            }
+
+            if (!IsInMap(memo))
+            {
+                return;
+            }
+
+            var selection = battleStore.AttackerArmy.Union(battleStore.DefenderArmy).FirstOrDefault(x => x.Coordinate == memo);
+            if (selection is not null)
+            {
+                selectionStore.SelectedAsset = new UnitSelectionAsset(selection);
+            }
+            else
+            {
+                selectionStore.SelectedAsset = new UnitSelectionAsset(initiativeStore.ActiveUnit);
+            }
+
+            selectionStore.CurrentPoint = memo;
+            _eventBus.Publish(new ComponentRenderEvent
+            {
+                Component = mapStore.MapComponent,
+            });
+            _eventBus.Publish(new ComponentRenderEvent
+            {
+                Component = selectionStore.InformationComponent,
+            });
+        }
+
+        private bool IsInMap(Point point)
+        {
+
+            return (point.X >= 0 && point.Y >= 0 && point.X < MapConstants.MapCollumns && point.Y < MapConstants.MapRows);
         }
 
         private void OnUserActivated(UnitActivatedEvent args)
         {
-            SelectionStore.SelectedAsset = new UnitSelectionAsset(args.Unit);
-            SelectionStore.AllowedPoint = GetPointsInSquare(args.Unit.Coordinate, args.Unit.Unit.Initiative)
-                .Where(x => x.X >=0 && x.Y >= 0 && x.X < MapConstants.MapCollumns && x.Y < MapConstants.MapRows)
-                .ToArray();
+            ComputeSelection(args.Unit);
             _eventBus.Publish(new ComponentRenderEvent
             {
-                Component = SelectionStore.InformationComponent,
+                Component = selectionStore.InformationComponent,
+            });
+            _eventBus.Publish(new ComponentRenderEvent
+            {
+                Component = mapStore.MapComponent,
             });
         }
 
-        public static IEnumerable<Point> GetPointsInSquare(Point center, int radius, bool includeCenter = false)
+        private void OnMovementFinished(MovementFinishedEvent args)
         {
-            for (int dy = -radius; dy <= radius; dy++)
+            ComputeSelection(args.Unit);
+            _eventBus.Publish(new ComponentRenderEvent
             {
-                for (int dx = -radius; dx <= radius; dx++)
-                {
-                    if (!includeCenter && dx == 0 && dy == 0) continue;
+                Component = mapStore.MapComponent,
+            });
+        }
 
-                    yield return new Point(center.X + dx, center.Y + dy);
-                }
+        private void ComputeSelection(UnitBattleAsset unit)
+        {
+            selectionStore.CurrentPoint = unit.Coordinate;
+            selectionStore.SelectedAsset = new UnitSelectionAsset(unit);
+            var enemies = battleStore.AttackerArmy.Contains(unit) ? battleStore.DefenderArmy : battleStore.AttackerArmy;
+            var nearPoints = unit.Coordinate.GetPointsInSquare(1).ToArray();
+            List<Point> allowedPoints;
+            if (unit.HasMoved)
+            {
+                allowedPoints = nearPoints.Where(x => enemies.Any(enemy => enemy.Coordinate == x)).ToList();
+            }
+            else
+            {
+                allowedPoints = unit.Coordinate.GetPointsInSquare(unit.Unit.Initiative)
+                    .Where(x => IsInMap(x))
+                    .ToList();
+            }
+
+            if (unit.Unit.IsRanger && !unit.HasMoved && !enemies.Any(enemy => nearPoints.Contains(enemy.Coordinate)))
+            {
+                allowedPoints.AddRange(enemies.Select(x => x.Coordinate));
+            }
+
+            selectionStore.AllowedPoint = allowedPoints.Distinct().ToArray();
+            if (!selectionStore.AllowedPoint.Any())
+            {
+                _eventBus.Publish(new TurnFinishedEvent());
             }
         }
-    }
-
-    public interface ISelectedAsset
-    {
-        IEnumerable<(string Title, string Text)> Payload { get; }
-    }
-
-    public class UnitSelectionAsset(UnitBattleAsset unit) : ISelectedAsset
-    {
-        public IEnumerable<(string Title, string Text)> Payload => new (string Title, string Text)[]
-        {
-            new ("Name", unit.Unit.Name),
-            new ("Attack", unit.Unit.Attack.ToString()),
-            new ("Defence", unit.Unit.Defence.ToString()),
-            new ("Hit points", unit.Unit.HitPoints.ToString()),
-            new ("Damage", $"{unit.Unit.DamageMin} - {unit.Unit.DamageMax}"),
-        };
     }
 }

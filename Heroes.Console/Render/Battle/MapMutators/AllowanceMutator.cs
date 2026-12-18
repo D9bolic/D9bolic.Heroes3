@@ -9,26 +9,15 @@ namespace Heroes.UI.Console.Render.Battle.MapMutators
             return cell.Mutations.Contains(Mutations.Allowed);
         }
 
-        public void RenderAsset(ICell cell, Action render)
+        public void MutateAsset(ICell cell)
         {
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
-            System.Console.BackgroundColor = originBackground;
+            var originColor = System.Console.ForegroundColor;
             System.Console.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : originColor;
-            render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(ICell cell, Action render)
+        public void MutateBorder(ICell cell)
         {
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
-            System.Console.BackgroundColor = originBackground;
             System.Console.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : ConsoleColor.Green;
-            render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
         }
     }
 }

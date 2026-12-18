@@ -11,13 +11,13 @@ namespace Heroes.UI.Console.Render.Battle
     {
         private readonly ISizeStore sizeStore;
         private readonly IAssetStore assetStore;
-        private readonly IEnumerable<ICellRenderMutator> mutators;
+        private readonly IMapMutationFactory mutator;
 
-        public MapRender(ISizeStore sizeStore, IAssetStore assetStore, IEnumerable<ICellRenderMutator> mutators)
+        public MapRender(ISizeStore sizeStore, IAssetStore assetStore, IMapMutationFactory mutator)
         {
             this.sizeStore = sizeStore;
             this.assetStore = assetStore;
-            this.mutators = mutators;
+            this.mutator = mutator;
         }
 
         public Type ApplicableType => typeof(IMapComponent);
@@ -35,7 +35,6 @@ namespace Heroes.UI.Console.Render.Battle
                 for (var x = 0; x < MapConstants.MapCollumns; x++)
                 {
                     var cell = map[x, y];
-                    var mutator = mutators.First(mutator => mutator.IsApplicable(cell));
                     var originBackground = ConsoleColor.Black;
                     var originColor = ConsoleColor.Gray;
                     System.Console.BackgroundColor = originBackground;

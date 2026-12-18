@@ -1,4 +1,5 @@
-﻿using Heroes.Battle.Mapping.Models;
+﻿using Heroes.Battle.Logic.Stores;
+using Heroes.Battle.Mapping.Models;
 
 namespace Heroes.UI.Console.Render.Battle.MapMutators
 {
@@ -6,24 +7,17 @@ namespace Heroes.UI.Console.Render.Battle.MapMutators
     {
         public bool IsApplicable(ICell cell)
         {
-            return cell.Mutations.Contains(Mutations.Ally) &&
-                   cell.Mutations.Contains(Mutations.Selected);
+            return cell.Mutations.Contains(Mutations.Active);
         }
 
-        public void RenderAsset(ICell cell, Action render)
+        public void MutateAsset(ICell cell)
         {
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
             System.Console.BackgroundColor = ConsoleColor.Green;
             System.Console.ForegroundColor = ConsoleColor.Black;
-            render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(ICell cell, Action render)
+        public void MutateBorder(ICell cell)
         {
-            render();
         }
     }
 }

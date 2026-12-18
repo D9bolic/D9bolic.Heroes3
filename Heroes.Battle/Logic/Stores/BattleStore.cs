@@ -4,15 +4,15 @@ namespace Heroes.Battle.Logic.Stores
 {
     public interface IBattleStore
     {
-        IEnumerable<UnitBattleAsset> AttackerArmy { get; set; }
+        List<UnitBattleAsset> AttackerArmy { get; set; }
 
-        IEnumerable<UnitBattleAsset> DefenderArmy { get; set; }
+        List<UnitBattleAsset> DefenderArmy { get; set; }
     }
 
     public class BattleStore : IBattleStore
     {
-        public IEnumerable<UnitBattleAsset> AttackerArmy { get; set; } = new List<UnitBattleAsset>();
+        public List<UnitBattleAsset> AttackerArmy { get; set; } = new List<UnitBattleAsset>();
 
-        public IEnumerable<UnitBattleAsset> DefenderArmy { get; set; } = new List<UnitBattleAsset>();
+        public List<UnitBattleAsset> DefenderArmy { get; set; } = new List<UnitBattleAsset>();
     }
 }

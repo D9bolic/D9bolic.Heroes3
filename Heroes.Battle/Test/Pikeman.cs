@@ -10,13 +10,15 @@ public class Pikeman : IUnit
 
     public int Initiative => 5;
 
-    public int HitPoints => 15;
+    public int HitPoints => 8;
 
     public int DamageMin => 1;
 
-    public int DamageMax => 3;
+    public int DamageMax => 5;
 
-    public int Attack => 5;
+    public int Attack => 6;
 
-    public int Defence => 10;
+    public int Defence => 2;
+
+    public bool IsRanger => false;
 }

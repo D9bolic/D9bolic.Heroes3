@@ -9,19 +9,13 @@ namespace Heroes.UI.Console.Render.Battle.MapMutators
             return cell.Mutations.Contains(Mutations.Enemy);
         }
 
-        public void RenderAsset(ICell cell, Action render)
+        public void MutateAsset(ICell cell)
         {
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
             System.Console.ForegroundColor = ConsoleColor.Red;
-            render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(ICell cell, Action render)
+        public void MutateBorder(ICell cell)
         {
-            render();
         }
     }
 }

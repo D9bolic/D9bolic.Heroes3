@@ -13,5 +13,11 @@ namespace Heroes.Battle.Mapping.Assets
         public IUnit Unit => unit;
 
         public IHero Hero => hero;
+
+        public int HitPoints { get; set; } = unit.HitPoints;
+
+        public bool HasMoved { get; set; } = false;
+
+        public bool HasCounterAttack { get; set; } = true;
     }
 }

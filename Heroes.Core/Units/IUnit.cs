@@ -21,6 +21,8 @@ public interface IUnit : IAsset
     public int Attack { get; }
 
     public int Defence { get; }
+
+    bool IsRanger { get; }
 }
 
 public class Unit: IUnit
@@ -40,5 +42,7 @@ public class Unit: IUnit
     public int Attack { get; set; }
 
     public int Defence { get; set; }
+
+    public bool IsRanger { get; set; }
 
 }

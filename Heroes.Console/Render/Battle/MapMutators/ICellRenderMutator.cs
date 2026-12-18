@@ -6,8 +6,8 @@ namespace Heroes.UI.Console.Render.Battle.MapMutators
     {
         public bool IsApplicable(ICell cell);
 
-        void RenderBorder(ICell cell, Action render);
+        void MutateBorder(ICell cell);
 
-        void RenderAsset(ICell cell, Action render);
+        void MutateAsset(ICell cell);
     }
 }

@@ -37,7 +37,7 @@ namespace Heroes.Battle.Mapping.Layers
                 Map[item.Coordinate.X, item.Coordinate.Y].Mutations.Add(unitMutation);
                 if (item == initiativeStore.ActiveUnit)
                 {
-                    Map[item.Coordinate.X, item.Coordinate.Y].Mutations.Add(Mutations.Selected);
+                    Map[item.Coordinate.X, item.Coordinate.Y].Mutations.Add(Mutations.Active);
                 }
             }
 

@@ -4,6 +4,7 @@ using Heroes.Battle.Units.Army;
 using Heroes.Core.Events;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace Heroes.Battle.Events
@@ -14,9 +15,20 @@ namespace Heroes.Battle.Events
         internal UnitBattleAsset Unit { get; init; }
     }
 
-    [EventChannelAttribute("Battle:Map")]
-    internal class CellSelectedEvent
+    [EventChannelAttribute("Battle")]
+    internal class TurnFinishedEvent
     {
-        internal ICell Cell { get; init; }
+    }
+
+    [EventChannelAttribute("Battle")]
+    internal class UnitDiedEvent
+    {
+        public UnitBattleAsset Unit { get; set; }
+    }
+
+    [EventChannelAttribute("Battle:Unit")]
+    internal class MovementFinishedEvent
+    {
+        public UnitBattleAsset Unit { get; set; }
     }
 }

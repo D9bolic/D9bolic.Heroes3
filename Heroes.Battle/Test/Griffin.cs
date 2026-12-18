@@ -10,15 +10,17 @@ public class Griffin : IUnit
 
     public int Initiative => 10;
 
-    public int HitPoints => 15;
+    public int HitPoints => 5;
 
     public int DamageMin => 1;
 
-    public int DamageMax => 3;
+    public int DamageMax => 5;
 
-    public int Attack => 5;
+    public int Attack => 10;
 
     public int Defence => 10;
+
+    public bool IsRanger => false;
 }
 
 public class Elf : IUnit
@@ -29,13 +31,15 @@ public class Elf : IUnit
 
     public int Initiative => 4;
 
-    public int HitPoints => 15;
+    public int HitPoints => 5;
 
     public int DamageMin => 1;
 
-    public int DamageMax => 3;
+    public int DamageMax => 2;
 
-    public int Attack => 5;
+    public int Attack => 3;
 
-    public int Defence => 10;
+    public int Defence => 7;
+
+    public bool IsRanger => true;
 }

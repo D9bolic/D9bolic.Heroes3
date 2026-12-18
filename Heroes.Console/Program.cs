@@ -16,48 +16,51 @@ using Heroes.UI.Console.Render.Battle.MapMutators;
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();
-services.AddSingleton<IEventBus, EventBus>();
-
-services.AddSingleton<IRenderFactory, RenderFactory>();
-services.AddSingleton<IAssetStore, AssetStore>();
-services.AddSingleton<ISizeStore, SizeStore>();
-
-services.AddSingleton<IRender, MapRender>();
-services.AddSingleton<IRender, InformationPanelRender>();
-services.AddSingleton<IRender, InitiativeTrackerRender>();
-
-services.AddSingleton<ICellRenderMutator, AllowanceMutator>();
-services.AddSingleton<ICellRenderMutator, ActiveUnitMutator>();
-services.AddSingleton<ICellRenderMutator, AllyMutator>();
-services.AddSingleton<ICellRenderMutator, EnemyMutator>();
-services.AddSingleton<ICellRenderMutator, DefaultMutator>();
-
-services.AddSingleton<IWindow, ConsoleWindow>();
-
-services.AddSingleton<IBattleService, BattleService>();
-
-services.AddSingleton<IBattleEngine, InitiativeEngine>();
-services.AddSingleton<IInitiativeStore, InitiativeStore>();
-
-services.AddSingleton<IBattleEngine, SelectionEngine>();
-services.AddSingleton<ISelectionStore, SelectionStore>();
-
-services.AddSingleton<IBattleEngine, BattleSetupEngine>();
-services.AddSingleton<IBattleStore, BattleStore>();
-
-services.AddSingleton<IMapStore, MapStore>();
-services.AddTransient<IMapLayer, LandscapeLayer>();
-services.AddTransient<IMapLayer, UnitsLayer>(); 
-services.AddTransient<IMapLayer, SelectionLayer>();
-
-services.AddTransient<IInfoPanelComponent, InfoPanelComponent>();
-services.AddTransient<IMapComponent, MapComponent>();
-services.AddTransient<IInitiativeTrackerComponent, InitiativeTrackerComponent>();
-services.AddTransient<BattleConductor, BattleConductor>();
-services.AddTransient<Func<BattleConductor>>(sp => sp.GetRequiredService<BattleConductor>);
+services
+    .WithCoreLogic()
+    .WithBattleModule()
+    .WithConsoleRender();
 
 using var serviceProvider = services.BuildServiceProvider();
 serviceProvider.GetRequiredService<IWindow>();
 serviceProvider.GetRequiredService<IBattleService>().Start(new Hero1(), new Hero2());
 
-Console.ReadKey();
+var eventBus = serviceProvider.GetRequiredService<IEventBus>();
+
+while (true)
+{
+    ConsoleKeyInfo keyInfo = Console.ReadKey(true);
+
+    switch (keyInfo.Key)
+    {
+        case ConsoleKey.UpArrow:
+            eventBus.Publish(new DirectionSelectedEvent
+            {
+                Direction = Direction.Up,
+            });
+            break;
+        case ConsoleKey.DownArrow:
+            eventBus.Publish(new DirectionSelectedEvent
+            {
+                Direction = Direction.Down,
+            });
+            break;
+        case ConsoleKey.LeftArrow:
+            eventBus.Publish(new DirectionSelectedEvent
+            {
+                Direction = Direction.Left,
+            });
+            break;
+        case ConsoleKey.RightArrow:
+            eventBus.Publish(new DirectionSelectedEvent
+            {
+                Direction = Direction.Right,
+            });
+            break;
+        case ConsoleKey.Enter:
+            eventBus.Publish(new ConfirmationEvent());
+            break;
+        case ConsoleKey.Escape:
+            return; // Выход из программы по нажатию Esc
+    }
+}

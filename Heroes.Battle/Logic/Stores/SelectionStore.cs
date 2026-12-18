@@ -1,4 +1,4 @@
-﻿using Heroes.Battle.Logic.Engines;
+﻿using Heroes.Battle.Logic.Engines.SelectionAssets;
 using System.Drawing;
 
 namespace Heroes.Battle.Logic.Stores
@@ -11,6 +11,8 @@ namespace Heroes.Battle.Logic.Stores
         IEnumerable<Point> AllowedPoint { get; set; }
     
         IInfoPanelComponent InformationComponent { get; set; }
+
+        Point CurrentPoint { get; set; }
     }
 
     public class SelectionStore : ISelectionStore
@@ -20,5 +22,6 @@ namespace Heroes.Battle.Logic.Stores
         public IEnumerable<Point> AllowedPoint { get; set; }
 
         public IInfoPanelComponent InformationComponent { get; set; }
+        public Point CurrentPoint { get; set; }
     }
 }
