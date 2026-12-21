@@ -1,8 +1,5 @@
 ﻿using Heroes.Battle.Units.Army;
 using Heroes.Core.Units;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Heroes.Battle.Test
 {

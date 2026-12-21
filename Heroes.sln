@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Heroes.UI.Console", "Heroes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Heroes", "Legacy\Heroes.csproj", "{0E3B0B24-0C8B-482C-B48D-65E934CAB6A8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Heroes.Adventure", "Heroes.Adventure\Heroes.Adventure.csproj", "{9786A94E-9D36-4F0D-946D-D1307F778D48}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,6 +37,10 @@ Global
 		{0E3B0B24-0C8B-482C-B48D-65E934CAB6A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0E3B0B24-0C8B-482C-B48D-65E934CAB6A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0E3B0B24-0C8B-482C-B48D-65E934CAB6A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9786A94E-9D36-4F0D-946D-D1307F778D48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9786A94E-9D36-4F0D-946D-D1307F778D48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9786A94E-9D36-4F0D-946D-D1307F778D48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9786A94E-9D36-4F0D-946D-D1307F778D48}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

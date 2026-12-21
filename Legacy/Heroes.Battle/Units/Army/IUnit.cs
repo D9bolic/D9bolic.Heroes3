@@ -1,5 +1,4 @@
 using Heroes.Assets;
-using Heroes.Map;
 using Heroes.Battle.Units.Army.Attack;
 using Heroes.Units.Army;
 using Heroes.Units.Effects;

@@ -1,13 +1,9 @@
-﻿using Heroes.Battle.Logic;
-using Heroes.Battle.Logic.Engines;
-using Heroes.Battle.Logic.Stores;
-using Heroes.Battle.Mapping;
-using Heroes.Battle.Mapping.Layers;
-using Heroes.Core;
+﻿using Heroes.Battle.BattleMap;
+using Heroes.Battle.BattleMap.Logic;
+using Heroes.Battle.BattleMap.Logic.Stores;
+using Heroes.Battle.BattleMap.Mapping.Layers;
+using Heroes.Core.Components;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Heroes.Battle
 {
@@ -38,12 +34,12 @@ namespace Heroes.Battle
             services.Scan(scan => scan
                 .FromAssemblyOf<BattleService>()
                 .AddClasses(classes => classes.AssignableTo<IComponent>(), publicOnly: false)
-                .AsImplementedInterfaces()
+                .AsSelfWithInterfaces()
                 .WithSingletonLifetime()
             );
 
-            services.AddTransient<BattleConductor, BattleConductor>();
-            services.AddTransient<Func<BattleConductor>>(sp => sp.GetRequiredService<BattleConductor>);
+            services.AddTransient<BattleMapConductor, BattleMapConductor>();
+            services.AddTransient<Func<BattleMapConductor>>(sp => sp.GetRequiredService<BattleMapConductor>);
 
             return services;
         }

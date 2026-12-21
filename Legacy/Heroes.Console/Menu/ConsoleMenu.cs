@@ -1,4 +1,3 @@
-using Heroes.Console.Rendering;
 using Heroes.Map;
 using Heroes.Menu.Interfaces;
 using Heroes.Utils;

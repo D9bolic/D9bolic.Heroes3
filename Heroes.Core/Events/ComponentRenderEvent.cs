@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Heroes.Core.Components;
 
 namespace Heroes.Core.Events
 {

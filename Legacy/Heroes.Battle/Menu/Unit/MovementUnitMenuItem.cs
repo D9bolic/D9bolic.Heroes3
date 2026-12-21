@@ -2,9 +2,6 @@ using Heroes.Assets;
 using Heroes.Menu;
 using Heroes.Menu.Interfaces;
 using Heroes.Battle.Players;
-using Heroes.Battle.Units.Army;
-using Heroes.Units.Army;
-using Heroes.Utils;
 
 namespace Heroes.Battle.Menu.Unit;
 

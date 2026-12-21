@@ -1,8 +1,6 @@
 using Heroes.Adventure.Entities.Heroes;
-using Heroes.Adventure.Events;
 using Heroes.Assets;
 using Heroes.Assets.Boxes;
-using Heroes.Events;
 using Heroes.Menu.Interfaces;
 
 namespace Heroes.Adventure.Menu;

@@ -1,7 +1,5 @@
 using Heroes.Assets;
 using Heroes.Console.Assets;
-using Heroes.Console.Assets.ConsoleAssets;
-using Heroes.Console.Assets.ConsoleAssets.Assets;
 using Heroes.Map;
 
 namespace Heroes.Console.Rendering;

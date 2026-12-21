@@ -1,20 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Drawing;
-using System.Reflection;
-using Heroes.Assets.ConsoleAssets;
-using Heroes.Assets.ConsoleAssets.Patterns.Hexagonal;
-using Heroes.Assets.ConsoleAssets.Patterns.Rectangle;
-using Heroes.Map;
-using Heroes.Map.Hex;
 using Heroes.Map.Rectangle;
 using Heroes.Menu;
-using Heroes.Menu.Interfaces;
-using Heroes.Menu.Unit;
-using Heroes.Players;
-using Heroes.Units.Army;
-using Heroes.Units.Army.Castle;
-using Heroes.Units.Army.Rampart;
 using Heroes.Units.Heroes.Castle.Knight;
 using Heroes.Units.Heroes.Rampart.Ranger;
 using Heroes.Utils;

@@ -2,7 +2,6 @@ using System.Drawing;
 using System.Security.Cryptography;
 using Heroes.Assets;
 using Heroes.Events;
-using Heroes.Map;
 using Heroes.Battle.Units.Army.Attack;
 using Heroes.Battle.Utils;
 using Heroes.Units.Army;

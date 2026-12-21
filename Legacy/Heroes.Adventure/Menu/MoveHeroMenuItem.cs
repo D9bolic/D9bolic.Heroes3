@@ -1,4 +1,3 @@
-using Heroes.Adventure.Entities;
 using Heroes.Adventure.Entities.Heroes;
 using Heroes.Assets;
 using Heroes.Menu;

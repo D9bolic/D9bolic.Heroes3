@@ -1,6 +1,5 @@
 using Heroes.Events;
 using Heroes.Battle.Units.Army;
-using Heroes.Units.Army;
 using Heroes.Units.Heroes;
 
 namespace Heroes.Battle.Players;

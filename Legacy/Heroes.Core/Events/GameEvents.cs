@@ -1,5 +1,3 @@
-using Heroes.Units.Army;
-
 namespace Heroes.Events;
 
 public abstract record GameEvent;

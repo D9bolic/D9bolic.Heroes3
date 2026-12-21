@@ -1,7 +1,6 @@
 using System.Collections;
 using Heroes.Map;
 using Heroes.Battle.Units.Army;
-using Heroes.Units.Army;
 using Heroes.Battle.Utils;
 
 namespace Heroes.Battle.Players;

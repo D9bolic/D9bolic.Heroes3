@@ -1,19 +1,16 @@
 ﻿using Heroes.Core.Events;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Reflection;
-using System.Text;
 
 namespace Gaming.Core
 {
     public interface IEventBus
     {
-        void Publish<TEvent>(TEvent gameEvent);
+        void Publish<TEvent>(TEvent gameEvent, string prefix = null);
 
-        void Subscribe<TEvent>(Action<TEvent> handler);
+        void Subscribe<TEvent>(Action<TEvent> handler, string prefix = null);
 
-        void UnSubscribe<TEvent>(Action<TEvent> handler);
+        void UnSubscribe<TEvent>(Action<TEvent> handler, string prefix = null);
     }
 
     public class EventBus : IEventBus
@@ -23,11 +20,11 @@ namespace Gaming.Core
         private readonly ConcurrentDictionary<Subscription, List<Delegate>> _handlers = new();
 
 
-        public void Publish<TEvent>(TEvent gameEvent) 
+        public void Publish<TEvent>(TEvent gameEvent, string prefix = null) 
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(channel, type);
+            var subscription = new Subscription($"{(string.IsNullOrEmpty(prefix) ? string.Empty : $"{prefix}:")}{channel}", type);
             if (_handlers.TryGetValue(subscription, out var handlers))
             {
                 foreach (var handler in handlers)
@@ -43,20 +40,20 @@ namespace Gaming.Core
             }
         }
 
-        public void Subscribe<TEvent>(Action<TEvent> handler)
+        public void Subscribe<TEvent>(Action<TEvent> handler, string prefix = null)
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(channel, type);
+            var subscription = new Subscription($"{(string.IsNullOrEmpty(prefix) ? string.Empty : $"{prefix}:")}{channel}", type);
             var handlers = _handlers.GetOrAdd(subscription, x => new List<Delegate>());
             handlers.Add(handler);
         }
 
-        public void UnSubscribe<TEvent>(Action<TEvent> handler)
+        public void UnSubscribe<TEvent>(Action<TEvent> handler, string prefix = null)
         {
             var type = typeof(TEvent);
             var channel = type.GetCustomAttribute<EventChannelAttribute>().Channel;
-            var subscription = new Subscription(channel, type);
+            var subscription = new Subscription($"{(string.IsNullOrEmpty(prefix) ? string.Empty : $"{prefix}:")}{channel}", type);
             if (_handlers.TryGetValue(subscription, out var handlers))
             {
                 handlers.Remove(handler);

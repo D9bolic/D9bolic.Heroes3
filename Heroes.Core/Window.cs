@@ -1,8 +1,6 @@
 ﻿using Gaming.Core;
+using Heroes.Core.Components;
 using Heroes.Core.Events;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Heroes.Core
 {
@@ -39,21 +37,5 @@ namespace Heroes.Core
         {
             conductors.Dequeue();
         }
-    }
-
-
-    public interface IConductor
-    {
-        Queue<IComponent> GetRenderQueue();
-    }
-
-    public interface IComponent
-    {
-
-    }
-
-    public interface IMenu : IComponent
-    {
-
     }
 }
