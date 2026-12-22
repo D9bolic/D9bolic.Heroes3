@@ -7,16 +7,16 @@ using System.Text;
 
 namespace Heroes.UI.Console.Render.Decorators
 {
-    internal interface IDecorator : IRender
+    internal interface IDecorator : IComponentRender
     {
 
     }
 
     internal class BorderDecorator : ConsoleRenderBase, IDecorator
     {
-        private readonly IRender render;
+        private readonly IComponentRender render;
 
-        public BorderDecorator(IRender render)
+        public BorderDecorator(IComponentRender render)
         {
             this.render = render;
         }

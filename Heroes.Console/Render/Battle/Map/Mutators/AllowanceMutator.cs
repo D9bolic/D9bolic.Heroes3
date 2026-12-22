@@ -2,22 +2,22 @@
 
 namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
-    internal class AllowanceMutator : ICellRenderMutator
+    internal class AllowanceMutator : ICellBorderMutator, ICellAssetMutator
     {
         public bool IsApplicable(ICell cell)
         {
             return cell.Mutations.Contains(Mutations.Allowed);
         }
 
-        public void MutateAsset(ICell cell)
+        public void MutateAsset(IColorEngine engine, ICell cell)
         {
-            var originColor = System.Console.ForegroundColor;
-            System.Console.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : originColor;
+            var originColor = engine.ForegroundColor;
+            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : originColor;
         }
 
-        public void MutateBorder(ICell cell)
+        public void MutateBorder(IColorEngine engine, ICell cell)
         {
-            System.Console.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : ConsoleColor.Green;
+            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : ConsoleColor.Green;
         }
     }
 }

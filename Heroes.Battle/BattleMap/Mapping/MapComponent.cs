@@ -7,6 +7,10 @@ namespace Heroes.Battle.BattleMap.Mapping
     public interface IMapComponent : IComponent
     {
         ICell[,] Map { get; }
+
+        int Rows { get; }
+
+        int Collumns { get; }
     }
 
     public class MapComponent : IMapComponent
@@ -42,5 +46,9 @@ namespace Heroes.Battle.BattleMap.Mapping
                 return map;
             }
         }
+
+        public int Rows => MapConstants.MapRows;
+
+        public int Collumns => MapConstants.MapCollumns;
     }
 }

@@ -2,16 +2,18 @@
 {
     public abstract class ConsoleRenderBase
     {
-       /* private void Write(string text)
+        private void Write(string text)
         {
-            int newHeight = Math.Min(short.MaxValue - 1, Math.Max(System.Console.BufferWidth, targetHeight));
+            /*int newHeight = Math.Min(short.MaxValue - 1, Math.Max(System.Console.BufferWidth, targetHeight));
 
             if (newHeight > System.Console.BufferWidth)
             {
                 Console.SetBufferSize(Console.BufferWidth, newHeight);
-            }
+            }*/
+
+            System.Console.Write(text);
         }
-       */
+       
         protected void SetCursorPosition(int col, int row)
         {
             int originalBufferWidth = System.Console.BufferWidth;

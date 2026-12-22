@@ -2,53 +2,55 @@
 
 namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
-    internal interface IMapMutationFactory
+    internal interface IMapMutator
     {
 
-        void RenderBorder(ICell cell, Action render);
+        void RenderBorder(IColorEngine engine, ICell cell, Action render);
 
-        void RenderAsset(ICell cell, Action render);
+        void RenderAsset(IColorEngine engine, ICell cell, Action render);
     }
 
-    internal class MutationFactory : IMapMutationFactory
+    internal class MutationFactory : IMapMutator
     {
-        private readonly IEnumerable<ICellRenderMutator> mutators;
+        private readonly IEnumerable<ICellBorderMutator> borderMutators;
+        private readonly IEnumerable<ICellAssetMutator> assetMutators;
 
-        public MutationFactory(IEnumerable<ICellRenderMutator> mutators)
+        public MutationFactory(IEnumerable<ICellBorderMutator> borderMutators, IEnumerable<ICellAssetMutator> assetMutators)
         {
-            this.mutators = mutators;
+            this.borderMutators = borderMutators;
+            this.assetMutators = assetMutators;
         }
 
-        public void RenderAsset(ICell cell, Action render)
+        public void RenderAsset(IColorEngine engine, ICell cell, Action render)
         {
-            var applicableMutators = mutators.Where(mutator => mutator.IsApplicable(cell));
+            var applicableMutators = assetMutators.Where(mutator => mutator.IsApplicable(cell));
 
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
+            var originBackground = engine.BackgroundColor;
+            var originColor = engine.ForegroundColor;
             foreach(var mutator in applicableMutators)
             {
-                mutator.MutateAsset(cell);
+                mutator.MutateAsset(engine, cell);
             }
 
             render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
+            engine.BackgroundColor = originBackground;
+            engine.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(ICell cell, Action render)
+        public void RenderBorder(IColorEngine engine, ICell cell, Action render)
         {
-            var applicableMutators = mutators.Where(mutator => mutator.IsApplicable(cell));
+            var applicableMutators = borderMutators.Where(mutator => mutator.IsApplicable(cell));
 
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
+            var originBackground = engine.BackgroundColor;
+            var originColor = engine.ForegroundColor;
             foreach (var mutator in applicableMutators)
             {
-                mutator.MutateBorder(cell);
+                mutator.MutateBorder(engine, cell);
             }
 
             render();
-            System.Console.BackgroundColor = originBackground;
-            System.Console.ForegroundColor = originColor;
+            engine.BackgroundColor = originBackground;
+            engine.ForegroundColor = originColor;
         }
     }
 }

@@ -3,7 +3,7 @@ using Heroes.UI.Console.Render.Battle;
 
 namespace Heroes.UI.Console.Render.Common
 {
-    internal class MenuRender : ConsoleRenderBase, IRender
+    internal class MenuRender : ConsoleRenderBase, IComponentRender
     {
         private readonly IConsoleMenuDispatcher menuDispatcher;
 

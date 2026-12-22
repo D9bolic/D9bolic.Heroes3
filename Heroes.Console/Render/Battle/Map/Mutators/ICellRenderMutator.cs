@@ -5,9 +5,16 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
     internal interface ICellRenderMutator
     {
         public bool IsApplicable(ICell cell);
+    }
 
-        void MutateBorder(ICell cell);
+    internal interface ICellBorderMutator : ICellRenderMutator
+    {
+        void MutateBorder(IColorEngine engine, ICell cell);
 
-        void MutateAsset(ICell cell);
+    }
+
+    internal interface ICellAssetMutator : ICellRenderMutator
+    {
+        void MutateAsset(IColorEngine engine, ICell cell);
     }
 }

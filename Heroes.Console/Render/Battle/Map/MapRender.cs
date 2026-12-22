@@ -6,12 +6,12 @@ using Heroes.UI.Console.Render.Battle.Map.Mutators;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {
-    internal class MapRender : ConsoleRenderBase, IRender
+    internal class MapRender : IComponentRender
     {
         private readonly IAssetStore assetStore;
-        private readonly IMapMutationFactory mutator;
+        private readonly IMapMutator mutator;
 
-        public MapRender(IAssetStore assetStore, IMapMutationFactory mutator)
+        public MapRender(IAssetStore assetStore, IMapMutator mutator)
         {
             this.assetStore = assetStore;
             this.mutator = mutator;
@@ -19,57 +19,58 @@ namespace Heroes.UI.Console.Render.Battle.Map
 
         public Type ApplicableType => typeof(IMapComponent);
 
-        public Size Render(IComponent component, RenderWindow window)
+        public IRenderGrid Render(IComponent component)
         {
-            var map = (component as IMapComponent).Map;
+            var render = (component as IMapComponent)!;
+            var map = render.Map;
 
-            SetCursorPosition(window.Initial.X, window.Initial.Y);
+            var console = new VirtualConsole(render.Collumns, render.Rows);
             var origRow = 0;
-            var origCol = window.Initial.X;
+            var origCol = 0;
 
-            for (var y = 0; y < MapConstants.MapRows; y++)
+            for (var y = 0; y < render.Rows; y++)
             {
-                for (var x = 0; x < MapConstants.MapCollumns; x++)
+                for (var x = 0; x < render.Collumns; x++)
                 {
                     var cell = map[x, y];
                     var originBackground = ConsoleColor.Black;
                     var originColor = ConsoleColor.Gray;
-                    System.Console.BackgroundColor = originBackground;
-                    System.Console.ForegroundColor = originColor;
-                    var cellRow = System.Console.CursorTop;
-                    var cellColl = System.Console.CursorLeft;
+                    console.BackgroundColor = originBackground;
+                    console.ForegroundColor = originColor;
+                    var cellRow = console.CursorTop;
+                    var cellColl = console.CursorLeft;
 
-                    mutator.RenderBorder(cell, ()=> System.Console.Write("┌─┐"));
+                    mutator.RenderBorder(console, cell, ()=> console.Write("┌─┐"));
 
-                    SetCursorPosition(cellColl, cellRow + 1);
-                    mutator.RenderBorder(cell, () => System.Console.Write("│"));
+                    console.SetCursorPosition(cellColl, cellRow + 1);
+                    mutator.RenderBorder(console, cell, () => console.Write("│"));
 
-                    mutator.RenderAsset(cell, () =>
+                    mutator.RenderAsset(console, cell, () =>
                     {
                         if (map[x, y].Asset is not null)
                         {
-                            System.Console.Write(assetStore.ResolveAsset(map[x, y].Asset!));
+                            console.Write(assetStore.ResolveAsset(map[x, y].Asset!));
                         }
                         else
                         {
-                            System.Console.Write($" ");
+                            console.Write($" ");
                         }
                     });
 
-                    mutator.RenderBorder(cell, () => System.Console.Write($"│"));
+                    mutator.RenderBorder(console, cell, () => console.Write($"│"));
 
-                    SetCursorPosition(cellColl, cellRow + 2);
-                    mutator.RenderBorder(cell, () => System.Console.Write("└─┘"));
+                    console.SetCursorPosition(cellColl, cellRow + 2);
+                    mutator.RenderBorder(console, cell, () => console.Write("└─┘"));
 
-                    SetCursorPosition(cellColl + 3, cellRow);
+                    console.SetCursorPosition(cellColl + 3, cellRow);
                 }
 
-                var lineRow = System.Console.CursorTop;
+                var lineRow = console.CursorTop;
 
-                SetCursorPosition(origCol, lineRow + 3);
+                console.SetCursorPosition(origCol, lineRow + 3);
             }
 
-            return new Size(MapConstants.MapCollumns * 3, MapConstants.MapRows * 3);
+            return console;
         }
     }
 }

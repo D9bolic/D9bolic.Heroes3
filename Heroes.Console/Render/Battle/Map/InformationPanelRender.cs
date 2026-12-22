@@ -3,40 +3,38 @@ using Heroes.Core.Components;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {
-    internal class InformationPanelRender : ConsoleRenderBase, IRender
+    internal class InformationPanelRender : IComponentRender
     {
         public Type ApplicableType => typeof(IInfoPanelComponent);
 
-        public Size Render(IComponent component, RenderWindow window)
+        public IRenderGrid Render(IComponent component)
         {
             var asset = (component as IInfoPanelComponent).Selection;
+            var console = new VirtualConsole();
             var maxCollumn = 0;
-            SetCursorPosition(window.Initial.X, window.Initial.Y);
-            var currentCol = window.Initial.X;
+            var currentCol = 0;
             var lines = asset.Payload.Count();
+            var originBackground = ConsoleColor.Black;
+            var originColor = ConsoleColor.Gray;
+            console.BackgroundColor = originBackground;
+            console.ForegroundColor = originColor;
             for (int i = 0; i < lines; i++)
             {
-                var originBackground = ConsoleColor.Black;
-                var originColor = ConsoleColor.Gray;
-                System.Console.BackgroundColor = originBackground;
-                System.Console.ForegroundColor = originColor;
                 var element = asset.Payload.ElementAt(i);
 
-                System.Console.Write($"{element.Title}:");
-                var currentRow = System.Console.CursorTop;
-                SetCursorPosition(currentCol, currentRow + 1);
+                console.Write($"{element.Title}:");
+                var currentRow = console.CursorTop;
+                console.SetCursorPosition(currentCol, currentRow + 1);
                 maxCollumn = Math.Max(maxCollumn, element.Title.Length + 1);
 
-                System.Console.Write(element.Text);
-                currentRow = System.Console.CursorTop;
-                SetCursorPosition(currentCol, currentRow + 1);
+                console.Write(element.Text);
+                currentRow = console.CursorTop;
+                console.SetCursorPosition(currentCol, currentRow + 1);
                 maxCollumn = Math.Max(maxCollumn, element.Text.Length);
-                SetCursorPosition(currentCol, currentRow + 1);
+                console.SetCursorPosition(currentCol, currentRow + 1);
             }
 
-            var origRow = System.Console.CursorTop;
-
-            return new Size(maxCollumn, lines * 2 + 1);
+            return console;
         }
     }
 }

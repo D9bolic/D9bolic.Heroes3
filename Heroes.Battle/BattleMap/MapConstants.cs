@@ -1,6 +1,6 @@
 ﻿namespace Heroes.Battle.BattleMap
 {
-    public static class MapConstants
+    internal static class MapConstants
     {
         public const int MapCollumns = 15;
 

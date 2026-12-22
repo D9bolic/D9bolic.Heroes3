@@ -12,28 +12,30 @@ namespace Heroes.Core
     {
         public static IServiceCollection WithConsoleRender(this IServiceCollection services)
         {
-            services.AddSingleton<IRenderFactory, RenderFactory>();
+            services.AddSingleton<IRenderEngine, ConsoleRenderEngine>();
             services.AddSingleton<IAssetStore, AssetStore>();
-            services.AddSingleton<IMapMutationFactory, MutationFactory>();
+            services.AddSingleton<IMapMutator, MutationFactory>();
             
             services.Scan(scan => scan
-                .FromAssemblyOf<RenderFactory>()
+                .FromAssemblyOf<ConsoleRenderEngine>()
                 .AddClasses(classes => classes
-                        .AssignableTo<IRender>()
+                        .AssignableTo<IComponentRender>()
                         .NotInNamespaceOf<IDecorator>(), publicOnly: false)
                 .AsImplementedInterfaces()
                 .WithSingletonLifetime()
             );
+            /*
+            services.Decorate<IComponentRender, MarginDecorator>();
+            services.Decorate<IComponentRender, BorderDecorator>();
+            services.Decorate<IComponentRender, MarginDecorator>();
+            */
+            services.AddSingleton<ICellAssetMutator, AllowanceMutator>();
+            services.AddSingleton<ICellAssetMutator, AllyMutator>();
+            services.AddSingleton<ICellAssetMutator, EnemyMutator>();
+            services.AddSingleton<ICellAssetMutator, ActiveUnitMutator>();
 
-            services.Decorate<IRender, MarginDecorator>();
-            services.Decorate<IRender, BorderDecorator>();
-            services.Decorate<IRender, MarginDecorator>();
-
-            services.AddSingleton<ICellRenderMutator, AllowanceMutator>();
-            services.AddSingleton<ICellRenderMutator, AllyMutator>();
-            services.AddSingleton<ICellRenderMutator, EnemyMutator>();
-            services.AddSingleton<ICellRenderMutator, SelectionMutator>();
-            services.AddSingleton<ICellRenderMutator, ActiveUnitMutator>();
+            services.AddSingleton<ICellBorderMutator, AllowanceMutator>();
+            services.AddSingleton<ICellBorderMutator, SelectionMutator>();
 
             services.AddSingleton<IConsoleMenuDispatcher, ConsoleMenuDispatcher>();
             services.AddSingleton<IWindow, ConsoleWindow>();

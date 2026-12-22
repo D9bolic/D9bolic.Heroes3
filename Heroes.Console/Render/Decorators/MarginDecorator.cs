@@ -5,9 +5,9 @@ namespace Heroes.UI.Console.Render.Decorators
 {
     internal class MarginDecorator : IDecorator
     {
-        private readonly IRender render;
+        private readonly IComponentRender render;
 
-        public MarginDecorator(IRender render)
+        public MarginDecorator(IComponentRender render)
         {
             this.render = render;
         }

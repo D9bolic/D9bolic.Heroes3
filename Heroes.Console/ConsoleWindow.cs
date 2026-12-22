@@ -8,10 +8,10 @@ namespace Heroes.UI.Console
 {
     internal class ConsoleWindow : Window
     {
-        private readonly IRenderFactory _renderFactory;
+        private readonly IRenderEngine _renderFactory;
         private readonly Debouncer debouncer = new Debouncer();
 
-        public ConsoleWindow(IEventBus eventBus, IRenderFactory renderFactory) : base(eventBus)
+        public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory) : base(eventBus)
         {
             _renderFactory = renderFactory;
         }

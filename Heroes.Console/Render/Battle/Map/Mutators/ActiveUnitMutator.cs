@@ -2,21 +2,17 @@
 
 namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
-    internal class ActiveUnitMutator : ICellRenderMutator
+    internal class ActiveUnitMutator : ICellAssetMutator
     {
         public bool IsApplicable(ICell cell)
         {
             return cell.Mutations.Contains(Mutations.Active);
         }
 
-        public void MutateAsset(ICell cell)
+        public void MutateAsset(IColorEngine engine, ICell cell)
         {
-            System.Console.BackgroundColor = ConsoleColor.Green;
-            System.Console.ForegroundColor = ConsoleColor.Black;
-        }
-
-        public void MutateBorder(ICell cell)
-        {
+            engine.BackgroundColor = ConsoleColor.Green;
+            engine.ForegroundColor = ConsoleColor.Black;
         }
     }
 }

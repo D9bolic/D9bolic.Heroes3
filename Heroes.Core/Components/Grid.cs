@@ -1,4 +1,6 @@
-﻿namespace Heroes.Core.Components
+﻿using System.Runtime.CompilerServices;
+
+namespace Heroes.Core.Components
 {
     public interface IGrid
     {
@@ -18,14 +20,20 @@
             _cells = cells;
         }
 
-        public int Rows => _cells.GetLength(0);
+        public int Rows => _cells.GetRows();
 
-        public int Columns => _cells.GetLength(1);
+        public int Columns => _cells.GetCollumns();
 
         public IGridCell this[int col, int row]
         {
             get => _cells[row, col];
         }
+    }
 
+    public static class GridExtensions
+    {
+        public static int GetRows(this IGridCell[,] cells) => cells.GetLength(0);
+
+        public static int GetCollumns(this IGridCell[,] cells) => cells.GetLength(1);
     }
 }

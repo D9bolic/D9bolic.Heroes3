@@ -4,7 +4,7 @@ using Heroes.UI.Console.Render.Assets;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {
-    internal class InitiativeTrackerRender : ConsoleRenderBase, IRender
+    internal class InitiativeTrackerRender : IComponentRender
     {
         private readonly IAssetStore assetStore;
 
@@ -15,65 +15,50 @@ namespace Heroes.UI.Console.Render.Battle.Map
 
         public Type ApplicableType => typeof(IInitiativeTrackerComponent);
 
-        public Size Render(IComponent component, RenderWindow window)
+        public IRenderGrid Render(IComponent component)
         {
             var tracker = (component as IInitiativeTrackerComponent);
             var asset = tracker.Order;
+            var console = new VirtualConsole();
             var maxCollumn = 0;
-            SetCursorPosition(window.Initial.X, window.Initial.Y);
             var units = asset.Count();
             var lineLength = 0;
             var lines = 1;
-            var currentRow = window.Initial.Y;
+            var currentRow = 0;
             for (int i = 0; i < units; i++)
             {
                 var originBackground = ConsoleColor.Black;
                 var originColor = ConsoleColor.Gray;
-                System.Console.BackgroundColor = originBackground;
-                System.Console.ForegroundColor = originColor;
+                console.BackgroundColor = originBackground;
+                console.ForegroundColor = originColor;
                 var element = asset.ElementAt(i);
                 var name = $"{element.Unit.Name}({assetStore.ResolveAsset(element.Unit)})";
                 lineLength += name.Length;
-                if (lineLength > window.Constraints.Width) 
-                {
-                    SetCursorPosition(0, currentRow + 1);
-                    currentRow++;
-                    lineLength = 0;
-                    lines++;
-                }
 
                 if (tracker.ActiveUnit is not null )
                 {
                     if (tracker.ActiveUnit == element){
-                        System.Console.BackgroundColor = ConsoleColor.Green;
-                        System.Console.ForegroundColor = ConsoleColor.Black;
+                        console.BackgroundColor = ConsoleColor.Green;
+                        console.ForegroundColor = ConsoleColor.Black;
                     }
                     else
                     {
-                        System.Console.ForegroundColor = tracker.ActiveUnit.Hero == element.Hero ? ConsoleColor.Green : ConsoleColor.Red;
+                        console.ForegroundColor = tracker.ActiveUnit.Hero == element.Hero ? ConsoleColor.Green : ConsoleColor.Red;
                     }
                 }
 
-                System.Console.Write(name);
-                System.Console.BackgroundColor = originBackground;
-                System.Console.ForegroundColor = originColor;
+                console.Write(name);
+                console.BackgroundColor = originBackground;
+                console.ForegroundColor = originColor;
                 if (i < units - 1)
                 {
                     lineLength += 4;
-                    if (lineLength > window.Constraints.Width)
-                    {
-                        SetCursorPosition(0, currentRow + 1);
-                        currentRow++;
-                        lineLength = 0;
-                        lines++;
-                    }
 
-                    System.Console.Write(" -> ");
+                    console.Write(" -> ");
                 }
             }
 
-            var origRow = System.Console.CursorTop;
-            return new Size(window.Constraints.Width, lines);
+            return console;
         }
     }
 }
