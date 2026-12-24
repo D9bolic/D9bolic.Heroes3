@@ -1,0 +1,14 @@
+﻿using Heroes.Battle.BattleMap.Mapping.Models;
+using System.Drawing;
+
+namespace Heroes.Battle.BattleMap.Mapping.Assets
+{
+    public class LandscapeBattleAsset(ILandscape landscape) : IMapAsset
+    {
+        public string Id => landscape.Id;
+
+        public Point Coordinate { get; set; }
+
+        public ILandscape Landscape => landscape;
+    }
+}
