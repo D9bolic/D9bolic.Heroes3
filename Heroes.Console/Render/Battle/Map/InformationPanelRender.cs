@@ -7,10 +7,15 @@ namespace Heroes.UI.Console.Render.Battle.Map
     {
         public Type ApplicableType => typeof(IInfoPanelComponent);
 
-        public IRenderGrid Render(IComponent component)
+        public IRenderedComponent Render(IGridCell component)
         {
-            var asset = (component as IInfoPanelComponent).Selection;
-            var console = new VirtualConsole();
+            var asset = (component.Component as IInfoPanelComponent).Selection;
+            var console = new VirtualConsole
+            {
+                HorizontalAlligment = component.HorizontalAlligment,
+                VerticalAlligment = component.VerticalAlligment,
+                Span = component.Span,
+            };
             var maxCollumn = 0;
             var currentCol = 0;
             var lines = asset.Payload.Count();

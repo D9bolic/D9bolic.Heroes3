@@ -2,7 +2,7 @@
 using System.Drawing;
 
 namespace Heroes.UI.Console.Render.Decorators
-{
+{/*
     internal class MarginDecorator : IDecorator
     {
         private readonly IComponentRender render;
@@ -19,5 +19,5 @@ namespace Heroes.UI.Console.Render.Decorators
             var size = render.Render(component, new RenderWindow(initial, window.Constraints));
             return new Size(size.Width + 2, size.Height + 2);
         }
-    }
+    }*/
 }

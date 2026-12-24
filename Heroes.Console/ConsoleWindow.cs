@@ -8,12 +8,12 @@ namespace Heroes.UI.Console
 {
     internal class ConsoleWindow : Window
     {
-        private readonly IRenderEngine _renderFactory;
+        private readonly IRenderEngine engine;
         private readonly Debouncer debouncer = new Debouncer();
 
         public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory) : base(eventBus)
         {
-            _renderFactory = renderFactory;
+            engine = renderFactory;
         }
 
         protected override void OnComponentRendered(ComponentRenderEvent args)
@@ -43,7 +43,7 @@ namespace Heroes.UI.Console
                 }
 
                 var grid = Conductor.GetGrid();
-                _renderFactory.Render(grid);
+                engine.Render(grid);
             }, 100);
         }
     }

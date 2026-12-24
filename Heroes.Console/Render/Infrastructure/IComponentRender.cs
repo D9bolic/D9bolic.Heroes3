@@ -3,58 +3,23 @@ using System.Drawing;
 
 namespace Heroes.UI.Console.Render;
 
-    internal interface IComponentRender
-    {
-        Type ApplicableType { get; }
-
-        IRenderGrid Render(IComponent component);
-    }
-
-
-public interface IRenderCell
+internal interface IComponentRender
 {
-    string Charracter { get; }
+    Type ApplicableType { get; }
 
-    ConsoleColor BackgroundColor { get; }
-
-    ConsoleColor ForegroundColor { get; }
+    IRenderedComponent Render(IGridCell component);
 }
 
-public readonly record struct RenderCell(
-    string Charracter,
-    ConsoleColor BackgroundColor,
-    ConsoleColor ForegroundColor) : IRenderCell;
-
-public interface IRenderGrid
-{
-    public int Height { get; }
-
-    public int Width { get; }
-
-    public IRenderCell this[int col, int row] { get; }
-}
-
-public class EmptyGrid : IRenderGrid
-{
-    public IRenderCell this[int col, int row] => null;
-
-    public int Height => 0;
-
-    public int Width => 0;
-}
-
-public interface IColorEngine
-{
-    public ConsoleColor BackgroundColor { get; set; } 
-
-    public ConsoleColor ForegroundColor { get; set; } 
-}
-
-public class VirtualConsole : IRenderGrid, IColorEngine
+public class VirtualConsole : IRenderedComponent, IColorEngine
 {
     private readonly List<List<IRenderCell>> _buffer = new();
+
     private int _left;
+
     private int _top;
+
+    private int _height;
+    private int _width;
 
     public VirtualConsole(int width = 0, int height = 0)
     {
@@ -63,6 +28,12 @@ public class VirtualConsole : IRenderGrid, IColorEngine
 
         EnsureSize(width, height);
     }
+
+    public VerticalAlligment VerticalAlligment { get; init; } = VerticalAlligment.Center;
+
+    public HorizontalAlligment HorizontalAlligment { get; init; } = HorizontalAlligment.Center;
+
+    public CellsSpan Span { get; init; } = CellsSpan.None;
 
     public int Width { get; private set; }
 
@@ -85,6 +56,13 @@ public class VirtualConsole : IRenderGrid, IColorEngine
                 throw new ArgumentOutOfRangeException("Coordinates out of current buffer.");
 
             return _buffer[row][col];
+        }
+        set
+        {
+            if (col < 0 || col >= Width || row < 0 || row >= Height)
+                throw new ArgumentOutOfRangeException("Coordinates out of current buffer.");
+
+            _buffer[row][col] = value;
         }
     }
 

@@ -20,7 +20,7 @@ namespace Heroes.Core
                 .FromAssemblyOf<ConsoleRenderEngine>()
                 .AddClasses(classes => classes
                         .AssignableTo<IComponentRender>()
-                        .NotInNamespaceOf<IDecorator>(), publicOnly: false)
+                        , publicOnly: false)//.NotInNamespaceOf<IDecorator>()
                 .AsImplementedInterfaces()
                 .WithSingletonLifetime()
             );

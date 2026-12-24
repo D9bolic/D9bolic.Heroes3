@@ -38,8 +38,16 @@ namespace Heroes.Battle.BattleMap
         {
             return new Grid(new IGridCell[,]
             {
-                { new GridCell(InfoPanel), new GridCell(Map), new GridCell(Menu) },
-                { new GridCell(InitiativeTracker, CellsSpan.Rows), new EmptyCell(),  new EmptyCell() }
+                {
+                    new GridCell(InfoPanel, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None),
+                    new GridCell(Map, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None),
+                    new GridCell(Menu, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None)
+                },
+                { 
+                    new GridCell(InitiativeTracker, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.Rows),
+                    GridCell.EmptyCell,
+                    GridCell.EmptyCell
+                }
             });
         }
     }

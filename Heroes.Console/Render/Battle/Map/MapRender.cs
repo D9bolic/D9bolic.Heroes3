@@ -19,12 +19,17 @@ namespace Heroes.UI.Console.Render.Battle.Map
 
         public Type ApplicableType => typeof(IMapComponent);
 
-        public IRenderGrid Render(IComponent component)
+        public IRenderedComponent Render(IGridCell component)
         {
-            var render = (component as IMapComponent)!;
+            var render = (component.Component as IMapComponent)!;
             var map = render.Map;
 
-            var console = new VirtualConsole(render.Collumns, render.Rows);
+            var console = new VirtualConsole
+            {
+                HorizontalAlligment = component.HorizontalAlligment,
+                VerticalAlligment = component.VerticalAlligment,
+                Span = component.Span,
+            };
             var origRow = 0;
             var origCol = 0;
 

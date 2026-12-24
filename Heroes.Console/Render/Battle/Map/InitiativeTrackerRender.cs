@@ -15,11 +15,16 @@ namespace Heroes.UI.Console.Render.Battle.Map
 
         public Type ApplicableType => typeof(IInitiativeTrackerComponent);
 
-        public IRenderGrid Render(IComponent component)
+        public IRenderedComponent Render(IGridCell component)
         {
-            var tracker = (component as IInitiativeTrackerComponent);
+            var tracker = (component.Component as IInitiativeTrackerComponent);
             var asset = tracker.Order;
-            var console = new VirtualConsole();
+            var console = new VirtualConsole
+            {
+                HorizontalAlligment = component.HorizontalAlligment,
+                VerticalAlligment = component.VerticalAlligment,
+                Span = component.Span,
+            };
             var maxCollumn = 0;
             var units = asset.Count();
             var lineLength = 0;
