@@ -37,7 +37,7 @@ namespace Heroes.UI.Console.Render.Battle
             eventBus.Publish(new MenuItemSelectedEvent
             {
                 Id = menuItem,
-            });
+            }, args.Channel);
         }
 
         public void Register(IEnumerable<ConsoleMenuItem> items)

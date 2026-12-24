@@ -11,3 +11,8 @@ public class DirectionSelectedEvent
 public class ConfirmationEvent
 {
 }
+
+[EventChannelAttribute("Input")]
+public class CancelEvent
+{
+}

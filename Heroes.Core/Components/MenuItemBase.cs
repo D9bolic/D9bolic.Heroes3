@@ -9,12 +9,12 @@ namespace Heroes.Core.Components
         protected MenuItemBase(IEventBus eventBus)
         {
             EventBus = eventBus;
-            EventBus.Subscribe<MenuItemSelectedEvent>(OnMenuItemSelected);
+            EventBus.Subscribe<MenuItemSelectedEvent>(OnMenuItemSelected, Channel);
         }
 
         public void Dispose()
         {
-            EventBus.UnSubscribe<MenuItemSelectedEvent>(OnMenuItemSelected);
+            EventBus.UnSubscribe<MenuItemSelectedEvent>(OnMenuItemSelected, Channel);
         }
 
         public void OnMenuItemSelected(MenuItemSelectedEvent args)
@@ -28,6 +28,8 @@ namespace Heroes.Core.Components
         public abstract string Id { get; }
 
         public abstract string Caption { get; }
+
+        public abstract string Channel { get; }
 
         protected abstract void Execute();
     }

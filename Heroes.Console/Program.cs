@@ -51,6 +51,7 @@ while (true)
             eventBus.Publish(new ConfirmationEvent(), window.Conductor?.InputChannel ?? string.Empty);
             break;
         case ConsoleKey.Escape:
+            eventBus.Publish(new CancelEvent(), window.Conductor?.InputChannel ?? string.Empty);
             return; 
         default:
             if (char.IsDigit(keyInfo.KeyChar))
@@ -59,6 +60,7 @@ while (true)
                 eventBus.Publish(new ConsoleMenuItemSelectedEvent
                 {
                     Index = digit,
+                    Channel = window.Conductor?.InputChannel ?? string.Empty,
                 });
             }
             continue;

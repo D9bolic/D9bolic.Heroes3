@@ -14,6 +14,8 @@ namespace Heroes.Battle.BattleMap.Menues
 
         public override string Caption => "End turn";
 
+        public override string Channel => MapConstants.InputChannel;
+
         protected override void Execute()
         {
             EventBus.Publish(new TurnFinishedEvent());
@@ -30,6 +32,8 @@ namespace Heroes.Battle.BattleMap.Menues
 
         public override string Caption => "Defence";
 
+        public override string Channel => MapConstants.InputChannel;
+
         protected override void Execute()
         {
             EventBus.Publish(new TurnFinishedEvent());
@@ -44,6 +48,8 @@ namespace Heroes.Battle.BattleMap.Menues
         public override string Id => "Battle.Map.Surrender";
 
         public override string Caption => "Surrender";
+
+        public override string Channel => MapConstants.InputChannel;
 
         protected override void Execute()
         {
