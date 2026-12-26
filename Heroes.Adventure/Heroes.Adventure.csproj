@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Heroes.Core\Heroes.Core.csproj" />
+  </ItemGroup>
+
 </Project>

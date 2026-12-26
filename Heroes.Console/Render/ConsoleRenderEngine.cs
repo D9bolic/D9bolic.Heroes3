@@ -1,4 +1,4 @@
-﻿using Heroes.Core.Components;
+﻿using Heroes.Core.Components.LogicalTree;
 using Heroes.UI.Console.Render.Decorators;
 using System.ComponentModel;
 using System.Drawing;
@@ -31,7 +31,7 @@ namespace Heroes.UI.Console.Render
                 for (int x = 0; x < grid.Columns; x++)
                 {
                     var cell = grid[x, y];
-                    if (cell.Component is null)
+                    if (cell is null)
                     {
                         renderedGrid[x, y] = new VirtualConsole();
                         continue;
@@ -51,48 +51,8 @@ namespace Heroes.UI.Console.Render
                 }
             }
 
-            var emptyCell = new RenderCell(" ", ConsoleColor.Black, ConsoleColor.Gray);
+            renderedGrid = renderedGrid.Decorate(grid);
             var currentRow = 0;
-            var currentCollumn = 0;
-            var hightDecorators = renderedGrid.GetHightDecorators();
-            var widthDecorators = renderedGrid.GetWidthDecorators();
-
-            var borderDecorator = new BorderDecorator();
-            var spanBorderAlligment = new HorizontalAlligmentDecorator((renderedGrid.GetCollumns() - 1) * BorderDecorator.ExtraRows, AlligmentDemension.Relative);
-            for (int y = 0; y < renderedGrid.GetRows(); y++)
-            {
-                var hightDecoratortion = hightDecorators[y];
-                for (int x = 0; x < renderedGrid.GetCollumns(); x++)
-                {
-                    var renderedComponent = renderedGrid[x, y];
-                    var cell = grid[x, y];
-                    if (cell.Component is null)
-                    {
-                        renderedGrid[x, y] = new VirtualConsole();
-                        continue;
-                    }
-
-                    if(renderedComponent.Span == CellsSpan.None)
-                    {
-                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[] 
-                        {
-                            hightDecoratortion,
-                            widthDecorators.Single[x],
-                            borderDecorator,
-                        });
-                    }
-                    else
-                    {
-                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[] 
-                        {
-                            hightDecoratortion, 
-                            widthDecorators.Span,
-                            spanBorderAlligment,
-                            borderDecorator });
-                    }
-                }
-            }
-
             for (int y = 0; y < renderedGrid.GetRows(); y++)
             {
                 var height = 0;
@@ -115,10 +75,7 @@ namespace Heroes.UI.Console.Render
                         }
                     }
                     width += renderedComponent.Width;
-                    if (renderedComponent.Span == CellsSpan.None)
-                    {
-                        height = Math.Max(height, renderedComponent.Height);
-                    }
+                    height = Math.Max(height, renderedComponent.Height);
                 }
 
                 currentRow += height;
@@ -133,6 +90,51 @@ namespace Heroes.UI.Console.Render
         public static int GetRows(this IRenderedComponent[,] cells) => cells.GetLength(1);
 
         public static int GetCollumns(this IRenderedComponent[,] cells) => cells.GetLength(0);
+
+        public static IRenderedComponent[,] Decorate(this IRenderedComponent[,] renderedGrid, IGrid grid)
+        {
+
+            var hightDecorators = renderedGrid.GetHightDecorators();
+            var widthDecorators = renderedGrid.GetWidthDecorators();
+
+            var borderDecorator = new BorderDecorator();
+            var spanBorderAlligment = new HorizontalAlligmentDecorator((renderedGrid.GetCollumns() - 1) * BorderDecorator.ExtraRows, AlligmentDemension.Relative);
+            for (int y = 0; y < renderedGrid.GetRows(); y++)
+            {
+                var hightDecoratortion = hightDecorators[y];
+                for (int x = 0; x < renderedGrid.GetCollumns(); x++)
+                {
+                    var renderedComponent = renderedGrid[x, y];
+                    var cell = grid[x, y];
+                    if (cell is null)
+                    {
+                        renderedGrid[x, y] = new VirtualConsole();
+                        continue;
+                    }
+
+                    if (renderedComponent.Span == CellsSpan.None)
+                    {
+                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[]
+                        {
+                            hightDecoratortion,
+                            widthDecorators.Single[x],
+                            borderDecorator,
+                        });
+                    }
+                    else
+                    {
+                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[]
+                        {
+                            hightDecoratortion,
+                            widthDecorators.Span,
+                            spanBorderAlligment,
+                            borderDecorator });
+                    }
+                }
+            }
+
+            return renderedGrid;
+        }
 
         public static IRenderedComponent ApplyDecorators(this IRenderedComponent component, IEnumerable<IDecorator> decorators)
         {

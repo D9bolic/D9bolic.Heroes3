@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Heroes.Adventure\Heroes.Adventure.csproj" />
     <ProjectReference Include="..\Heroes.Core\Heroes.Core.csproj" />
   </ItemGroup>
 

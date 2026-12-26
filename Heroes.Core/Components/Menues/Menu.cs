@@ -1,13 +1,13 @@
-﻿namespace Heroes.Core.Components
+﻿namespace Heroes.Core.Components.Menues
 {
     public interface IMenu : IComponent
     {
-        IEnumerable<IMenuItem> Options { get; set; }
+        IEnumerable<IMenuItem> Options { get; }
     }
 
     public class Menu : IMenu
     {
-        public IEnumerable<IMenuItem> Options { get; set; }
+        public IEnumerable<IMenuItem> Options { get; }
 
         public Menu(IEnumerable<IMenuItem> options)
         {

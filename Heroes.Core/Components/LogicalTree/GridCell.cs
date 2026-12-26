@@ -1,4 +1,4 @@
-﻿namespace Heroes.Core.Components
+﻿namespace Heroes.Core.Components.LogicalTree
 {
     public interface IGridCell
     {

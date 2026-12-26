@@ -1,4 +1,4 @@
-﻿namespace Heroes.Core.Components
+﻿namespace Heroes.Core.Components.Menues
 {
     public interface IMenuItem : IComponent
     {

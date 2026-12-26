@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace Heroes.Core.Components
+namespace Heroes.Core.Components.LogicalTree
 {
     public interface IGrid
     {
@@ -8,14 +8,14 @@ namespace Heroes.Core.Components
 
         public int Columns { get; }
 
-        public IGridCell this[int col, int row] { get; }
+        public IGridCell? this[int col, int row] { get; }
     }
 
     public class Grid : IGrid
     {
-        private readonly IGridCell[,] _cells;
+        private readonly IGridCell?[,] _cells;
 
-        public Grid(IGridCell[,] cells)
+        public Grid(IGridCell?[,] cells)
         {
             _cells = cells;
         }
@@ -24,9 +24,10 @@ namespace Heroes.Core.Components
 
         public int Columns => _cells.GetCollumns();
 
-        public IGridCell this[int col, int row]
+        public IGridCell? this[int col, int row]
         {
             get => _cells[row, col];
+            set => _cells[row, col] = value;
         }
     }
 

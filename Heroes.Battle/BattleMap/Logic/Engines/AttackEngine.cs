@@ -4,7 +4,7 @@ using Heroes.Battle.BattleMap.Logic.Stores;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    internal interface IAttackEngine : IBattleEngine
+    internal interface IAttackEngine : IEngine
     {
 
     }

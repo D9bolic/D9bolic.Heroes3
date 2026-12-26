@@ -1,54 +1,39 @@
-﻿using Heroes.Battle.BattleMap.Mapping;
+﻿using Gaming.Core;
+using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Battle.BattleMap.Menues;
 using Heroes.Core.Components;
+using Heroes.Core.Components.LogicalTree;
+using Heroes.Core.Components.Menues;
 
 namespace Heroes.Battle.BattleMap
 {
     public class BattleMapConductor : IConductor
     {
-        public IInfoPanelComponent InfoPanel { get; }
-
-        public IMapComponent Map { get; }
-
-        public Menu Menu { get; }
-
-        public IInitiativeTrackerComponent InitiativeTracker { get; }
-
-        public string InputChannel => MapConstants.InputChannel;
-
         public BattleMapConductor(IInfoPanelComponent infoPanel,
             IMapComponent map,
             IInitiativeTrackerComponent tracker,
-            EndTurnMenuItem endTurnMenuItem,
-            DefenceMenuItem defenceMenuItem,
-            SurenderMenuItem surenderMenuItem)
+            IEventBus eventBus)
         {
-            InfoPanel = infoPanel;
-            Map = map;
-            InitiativeTracker = tracker;
-            Menu = new Menu(new IMenuItem[]
+            var menu = new Menu(new IMenuItem[]
             {
-                defenceMenuItem,
-                endTurnMenuItem,
-                surenderMenuItem,
+                new DefenceMenuItem(eventBus),
+                new EndTurnMenuItem(eventBus),
+                new SurenderMenuItem(eventBus),
             });
-        }
 
-        public IGrid GetGrid()
-        {
-            return new Grid(new IGridCell[,]
+
+            var infoPanelCell = new GridCell(infoPanel, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None);
+            var mapCell = new GridCell(map, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None);
+            var menuCell = new GridCell(menu, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None);
+            var trackerCell = new GridCell(tracker, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.Rows);
+            Components = new Grid(new IGridCell?[,]
             {
-                {
-                    new GridCell(InfoPanel, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None),
-                    new GridCell(Map, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None),
-                    new GridCell(Menu, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None)
-                },
-                { 
-                    new GridCell(InitiativeTracker, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.Rows),
-                    GridCell.EmptyCell,
-                    GridCell.EmptyCell
-                }
+                {   infoPanelCell, mapCell, menuCell, },
+                {   trackerCell, null, null, }
             });
         }
+        public string InputChannel => MapConstants.InputChannel;
+
+        public IGrid Components { get; }
     }
 }

@@ -1,7 +1,10 @@
 ﻿using Gaming.Core;
 using Heroes.Core;
+using Heroes.Core.Components.LogicalTree;
+using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
 using Heroes.UI.Console.Render;
+using Heroes.UI.Console.Render.Common;
 using Heroes.UI.Console.Utils;
 
 namespace Heroes.UI.Console
@@ -9,11 +12,13 @@ namespace Heroes.UI.Console
     internal class ConsoleWindow : Window
     {
         private readonly IRenderEngine engine;
+        private readonly IConsoleMenuDispatcher menuDispatcher;
         private readonly Debouncer debouncer = new Debouncer();
 
-        public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory) : base(eventBus)
+        public ConsoleWindow(IEventBus eventBus, IMainMenu mainMenu, IRenderEngine renderFactory, IConsoleMenuDispatcher menuDispatcher) : base(eventBus, mainMenu)
         {
             engine = renderFactory;
+            this.menuDispatcher = menuDispatcher;
         }
 
         protected override void OnComponentRendered(ComponentRenderEvent args)
@@ -23,6 +28,19 @@ namespace Heroes.UI.Console
 
         protected override void OnConductorOpened(ConductorOpenedEvent args)
         {
+            var componentsTree = args.Conductor.Components;
+
+            var grid = new Grid(new IGridCell?[componentsTree.Rows + 1, componentsTree.Columns]);
+            grid[0, 0] = new GridCell(MainMenu, HorizontalAlligment.Left, VerticalAlligment.Center, CellsSpan.Rows);
+            for (int y = 0; y < componentsTree.Rows; y++)
+            {
+                for (int x = 0; x < componentsTree.Columns; x++)
+                {
+                    grid[x, y + 1] = componentsTree[x, y];
+                }
+            }
+            _components = grid;
+
             base.OnConductorOpened(args);
             Draw();
         }
@@ -33,6 +51,8 @@ namespace Heroes.UI.Console
             Draw();
         }
 
+        private IGrid _components;
+
         private void Draw()
         {
             debouncer.Debounce(() =>
@@ -42,9 +62,20 @@ namespace Heroes.UI.Console
                     return;
                 }
 
-                var grid = Conductor.GetGrid();
-                engine.Render(grid);
+                menuDispatcher.Reset();
+                engine.Render(_components);
             }, 100);
+        }
+
+        public override bool Equals(object? obj)
+        {
+            return obj is ConsoleWindow window &&
+                   EqualityComparer<IConsoleMenuDispatcher>.Default.Equals(menuDispatcher, window.menuDispatcher);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(menuDispatcher);
         }
     }
 }

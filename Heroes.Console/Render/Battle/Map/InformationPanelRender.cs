@@ -1,5 +1,5 @@
 ﻿using Heroes.Battle.BattleMap;
-using Heroes.Core.Components;
+using Heroes.Core.Components.LogicalTree;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {

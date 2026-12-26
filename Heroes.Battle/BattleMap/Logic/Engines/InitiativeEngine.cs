@@ -6,7 +6,7 @@ using Heroes.Core.Events;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    public interface IInitiativeEngine : IBattleEngine
+    public interface IInitiativeEngine : IEngine
     {
 
     }

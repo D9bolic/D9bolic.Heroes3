@@ -1,4 +1,4 @@
-﻿using Heroes.Core.Components;
+﻿using Heroes.Core.Components.LogicalTree;
 using System.Drawing;
 
 namespace Heroes.UI.Console.Render;

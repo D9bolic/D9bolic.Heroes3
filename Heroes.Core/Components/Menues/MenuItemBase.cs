@@ -1,6 +1,6 @@
 ﻿using Gaming.Core;
 
-namespace Heroes.Core.Components
+namespace Heroes.Core.Components.Menues
 {
     public abstract class MenuItemBase : IMenuItem, IDisposable
     {

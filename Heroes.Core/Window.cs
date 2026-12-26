@@ -1,5 +1,6 @@
 ﻿using Gaming.Core;
 using Heroes.Core.Components;
+using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
 
 namespace Heroes.Core
@@ -7,6 +8,8 @@ namespace Heroes.Core
     public interface IWindow
     {
         IConductor? Conductor { get; }
+
+        public IMainMenu MainMenu { get; }
     }
 
     public abstract class Window : IWindow
@@ -17,9 +20,12 @@ namespace Heroes.Core
 
         public IConductor? Conductor { get; protected set; }
 
-        protected Window(IEventBus eventBus)
+        public IMainMenu MainMenu { get; protected set; }
+
+        protected Window(IEventBus eventBus, IMainMenu mainMenu)
         {
             _eventBus = eventBus;
+            MainMenu = mainMenu;
             _eventBus.Subscribe<ConductorOpenedEvent>(OnConductorOpened);
             _eventBus.Subscribe<ConductorClosedEvent>(OnConductorClosed);
             _eventBus.Subscribe<ComponentRenderEvent>(OnComponentRendered);

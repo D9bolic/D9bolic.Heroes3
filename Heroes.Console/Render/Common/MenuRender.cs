@@ -1,5 +1,5 @@
-﻿using Heroes.Core.Components;
-using Heroes.UI.Console.Render.Battle;
+﻿using Heroes.Core.Components.LogicalTree;
+using Heroes.Core.Components.Menues;
 
 namespace Heroes.UI.Console.Render.Common
 {
@@ -12,11 +12,11 @@ namespace Heroes.UI.Console.Render.Common
             this.menuDispatcher = menuDispatcher;
         }
 
-        public Type ApplicableType => typeof(Menu);
+        public Type ApplicableType => typeof(IMenu);
 
         public IRenderedComponent Render(IGridCell component)
         {
-            var options = (component.Component as Menu).Options;
+            var options = (component.Component as IMenu).Options;
             var console = new VirtualConsole
             {
                 HorizontalAlligment = component.HorizontalAlligment,
@@ -27,7 +27,7 @@ namespace Heroes.UI.Console.Render.Common
             var items = options.Select((x, index) => new
             {
                 MenuItem = x,
-                ConsoleItem = new ConsoleMenuItem(index, x.Id),
+                ConsoleItem = new ConsoleMenuItem(index.ToString(), x.Id),
             });
             var lines = items.Count();
             var maxCollumn = 0;

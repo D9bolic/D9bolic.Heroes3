@@ -1,10 +1,11 @@
-﻿using System.ComponentModel;
+﻿using Heroes.Core.Components.LogicalTree;
+using System.ComponentModel;
 
 namespace Heroes.Core.Components
 {
     public interface IConductor
     {
-        IGrid GetGrid();
+        IGrid Components { get; }
 
         string InputChannel { get; }
     }

@@ -8,7 +8,7 @@ using System.Drawing;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    public interface ISelectionEngine : IBattleEngine
+    public interface ISelectionEngine : IEngine
     {
 
     }
