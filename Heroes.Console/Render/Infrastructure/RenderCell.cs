@@ -4,12 +4,18 @@ public interface IRenderCell
 {
     string Character { get; }
 
-    ConsoleColor BackgroundColor { get; }
+    RgbColor BackgroundColor { get; }
 
-    ConsoleColor ForegroundColor { get; }
+    RgbColor ForegroundColor { get; }
+}
+
+public readonly record struct RgbColor(byte R, byte G, byte B)
+{
+    public static readonly RgbColor Black = new(0, 0, 0);
+    public static readonly RgbColor White = new(255, 255, 255);
 }
 
 public readonly record struct RenderCell(
     string Character,
-    ConsoleColor BackgroundColor,
-    ConsoleColor ForegroundColor) : IRenderCell;
+    RgbColor BackgroundColor,
+    RgbColor ForegroundColor) : IRenderCell;

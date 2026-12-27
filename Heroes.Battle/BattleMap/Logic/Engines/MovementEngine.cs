@@ -57,10 +57,6 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             {
                 Unit = initiativeStore.ActiveUnit,
             });
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = mapStore.MapComponent,
-            });
         }
     }
 }

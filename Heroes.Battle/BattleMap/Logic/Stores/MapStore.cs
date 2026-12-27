@@ -1,19 +1,18 @@
 ﻿using Heroes.Battle.BattleMap.Mapping.Assets;
 using Heroes.Core.Components;
+using System.ComponentModel;
 
 namespace Heroes.Battle.BattleMap.Logic.Stores
 {
-    public interface IMapStore
+    public interface IMapStore : IAbstractBattleStore<IMapStore>
     {
         IEnumerable<LandscapeBattleAsset> Landscape { get; set; }
-
-        IComponent MapComponent { get; set;  }
     }
 
-    public class MapStore : IMapStore
+    public class MapStore : BattleStoreBase<IMapStore>, IMapStore
     {
         public IEnumerable<LandscapeBattleAsset> Landscape { get; set; } = new List<LandscapeBattleAsset>();
 
-        public IComponent MapComponent { get; set; }
+        public event PropertyChangedEventHandler? PropertyChanged;
     }
 }

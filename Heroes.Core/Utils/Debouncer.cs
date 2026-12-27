@@ -1,4 +1,4 @@
-﻿namespace Heroes.UI.Console.Utils
+﻿namespace Heroes.Core.Utils
 {
     public class Debouncer : IDisposable
     {

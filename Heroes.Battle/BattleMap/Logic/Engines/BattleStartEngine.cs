@@ -20,8 +20,6 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
         private readonly IMapStore mapStore;
         private readonly IBattleStore _battleStore;
         private readonly Func<BattleMapConductor> conductorProvider;
-        private readonly IInitiativeStore initiativeStore;
-        private readonly ISelectionStore selectionStore;
 
         public BattleStartEngine(IEventBus eventBus,
             IMapStore mapStore,
@@ -35,8 +33,6 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             this.mapStore = mapStore;
             _battleStore = battleStore;
             this.conductorProvider = conductorProvider;
-            this.initiativeStore = initiativeStore;
-            this.selectionStore = selectionStore;
         }
 
         public void Dispose()
@@ -48,9 +44,6 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
         {
             var conductor = conductorProvider();
 
-            mapStore.MapComponent = conductor.Map;
-            initiativeStore.TrackerComponent = conductor.InitiativeTracker;
-            selectionStore.InformationComponent = conductor.InfoPanel;
             var attackerArmy = new List<UnitBattleAsset>();
             _battleStore.AttackerArmy = SetupArmy(args.Attacker, 0);
             _battleStore.DefenderArmy = SetupArmy(args.Defender, MapConstants.MapCollumns - 1);
@@ -60,10 +53,6 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
                 Conductor = conductor,
             });
 
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = mapStore.MapComponent,
-            });
             _eventBus.Publish(new BattleSetupFinishedEvent());
         }
 

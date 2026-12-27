@@ -1,25 +1,34 @@
 ﻿using Gaming.Core;
-using Heroes.Battle.BattleMap;
-using Heroes.Battle.BattleMap.Mapping;
-using Heroes.Battle.BattleMap.Menues;
 using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Channels;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Heroes.Battle.Menues
 {
     public interface IBattleSettings
     {
         bool IsGridEnabled { get; set; }
+
+        TrackerVisibility TrackerVisibility { get; set; }
     }
 
-    internal class BattleSettingsConductor : IConductor
+    public enum TrackerVisibility
+    {
+        Name, 
+        Allias,
+
+        Both,
+    }
+
+    public class BattleSettings : IBattleSettings
+    {
+        public bool IsGridEnabled { get; set; } = true;
+
+        public TrackerVisibility TrackerVisibility { get; set; } = TrackerVisibility.Both;
+    }
+
+    public class BattleSettingsConductor : IConductor
     {
         private readonly IEventBus eventBus;
 
@@ -27,19 +36,25 @@ namespace Heroes.Battle.Menues
 
         public BattleSettingsConductor(IEventBus eventBus, IBattleSettings setting)
         {
-
             var boolOptions = new[] { true, false };
             var gridMenuItem = new SliderMenuItem("Show grid",
                 boolOptions.Select(x => new SliderOption(x.ToString(), x.ToString(), () => setting.IsGridEnabled.ToString(), () => setting.IsGridEnabled = x)));
 
+            var enumOptions = new[] { TrackerVisibility.Name, TrackerVisibility.Allias, TrackerVisibility.Both };
+            var trackerMenuItem = new SliderMenuItem("Show names in tracker",
+                enumOptions.Select(x => new SliderOption(x.ToString(), x.ToString(), () => setting.TrackerVisibility.ToString(), () => setting.TrackerVisibility = x)));
+
             var menu = new SliderMenu(eventBus, "Battle.Map.Settings", new SliderMenuItem[]
             {
                 gridMenuItem,
+                trackerMenuItem,
             });
+
             Components = new Grid(new IGridCell?[,]
             {
                 {  new GridCell(menu, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None) }
             });
+
             eventBus.Subscribe<ConfirmationEvent>(OnConfirmation, "Battle.Map.Settings");
             this.eventBus = eventBus;
         }

@@ -8,12 +8,7 @@ using System.Drawing;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    public interface ISelectionEngine : IEngine
-    {
-
-    }
-
-    public class SelectionEngine : ISelectionEngine, IDisposable
+    public class SelectionEngine : IEngine, IDisposable
     {
         private readonly IEventBus _eventBus;
         private readonly ISelectionStore selectionStore;
@@ -80,14 +75,7 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             }
 
             selectionStore.CurrentPoint = memo;
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = mapStore.MapComponent,
-            });
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = selectionStore.InformationComponent,
-            });
+            selectionStore.OnPropertyChanged(x => x.SelectedAsset);
         }
 
         private bool IsInMap(Point point)
@@ -99,23 +87,17 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
         private void OnUnitActivated(UnitActivatedEvent args)
         {
             ComputeSelection(args.Unit);
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = selectionStore.InformationComponent,
-            });
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = mapStore.MapComponent,
-            });
+            selectionStore.OnPropertyChanged(x => x.CurrentPoint);
+            selectionStore.OnPropertyChanged(x => x.SelectedAsset);
+            selectionStore.OnPropertyChanged(x => x.AllowedPoint);
         }
 
         private void OnMovementFinished(MovementFinishedEvent args)
         {
             ComputeSelection(args.Unit);
-            _eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = mapStore.MapComponent,
-            });
+            selectionStore.OnPropertyChanged(x => x.CurrentPoint);
+            selectionStore.OnPropertyChanged(x => x.SelectedAsset);
+            selectionStore.OnPropertyChanged(x => x.AllowedPoint);
         }
 
         private void ComputeSelection(UnitBattleAsset unit)

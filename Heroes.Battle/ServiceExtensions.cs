@@ -2,6 +2,7 @@
 using Heroes.Battle.BattleMap.Logic;
 using Heroes.Battle.BattleMap.Logic.Stores;
 using Heroes.Battle.BattleMap.Mapping.Layers;
+using Heroes.Battle.Menues;
 using Heroes.Core.Components;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +16,7 @@ namespace Heroes.Battle
             services.AddSingleton<IBattleStore, BattleStore>();
             services.AddSingleton<ISelectionStore, SelectionStore>();
             services.AddSingleton<IMapStore, MapStore>();
+            services.AddSingleton<IBattleSettings, BattleSettings>();
 
             services.Scan(scan => scan
                 .FromAssemblyOf<InitiativeStore>()
@@ -36,8 +38,15 @@ namespace Heroes.Battle
                 .WithSingletonLifetime()
             );
 
-            services.AddSingleton<BattleMapConductor, BattleMapConductor>();
+            services.Scan(scan => scan
+                .FromAssemblyOf<BattleMapConductor>()
+                .AddClasses(classes => classes.AssignableTo<IConductor>(), publicOnly: false)
+                .AsSelfWithInterfaces()
+                .WithTransientLifetime()
+            );
+
             services.AddTransient<Func<BattleMapConductor>>(sp => sp.GetRequiredService<BattleMapConductor>);
+            services.AddTransient<Func<BattleSettingsConductor>>(sp => sp.GetRequiredService<BattleSettingsConductor>);
 
             return services;
         }

@@ -1,6 +1,8 @@
 ﻿using Gaming.Core;
+using Heroes.Battle.BattleMap.Logic.Stores;
 using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Battle.BattleMap.Menues;
+using Heroes.Battle.Menues;
 using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
@@ -9,18 +11,21 @@ namespace Heroes.Battle.BattleMap
 {
     public class BattleMapConductor : IConductor
     {
-        public BattleMapConductor(IInfoPanelComponent infoPanel,
+
+        public BattleMapConductor(
+            IInfoPanelComponent infoPanel,
             IMapComponent map,
             IInitiativeTrackerComponent tracker,
-            IEventBus eventBus)
+            IEventBus eventBus,
+            Func<BattleSettingsConductor> settingsConductorProvider)
         {
             var menu = new Menu(new IMenuItem[]
             {
+                new SettingsMenuItem(eventBus, settingsConductorProvider),
                 new DefenceMenuItem(eventBus),
                 new EndTurnMenuItem(eventBus),
                 new SurenderMenuItem(eventBus),
             });
-
 
             var infoPanelCell = new GridCell(infoPanel, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None);
             var mapCell = new GridCell(map, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None);
@@ -32,6 +37,7 @@ namespace Heroes.Battle.BattleMap
                 {   trackerCell, null, null, }
             });
         }
+
         public string InputChannel => MapConstants.InputChannel;
 
         public IGrid Components { get; }

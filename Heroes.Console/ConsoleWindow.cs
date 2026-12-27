@@ -3,9 +3,9 @@ using Heroes.Core;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
+using Heroes.Core.Utils;
 using Heroes.UI.Console.Render;
 using Heroes.UI.Console.Render.Common;
-using Heroes.UI.Console.Utils;
 
 namespace Heroes.UI.Console
 {
