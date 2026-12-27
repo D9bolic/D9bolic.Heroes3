@@ -24,6 +24,9 @@ namespace Heroes.UI.Console.Render
 
         private ReaderWriterLockSlim readerWriterLockSlim = new ReaderWriterLockSlim();
 
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+
+
         public ConsoleRenderEngine(IEnumerable<IComponentRender> renders)
         {
             _renders = renders;
@@ -48,16 +51,24 @@ namespace Heroes.UI.Console.Render
                     return;
                 }
 
-                var decorated = prerender.ApplyDecorators(_lastRender.Decorators);
-                RenderedComponent(new ComponentRerender
+                _lastRender.RenderLock.Wait();
+                try
                 {
-                    From = _lastRender.Render,
-                    To = decorated,
-                    OffsetX = _lastRender.OffsetX,
-                    OffsetY = _lastRender.OffsetY,
-                });
-                _lastRender.Prerender = prerender;
-                _lastRender.Render = decorated;
+                    var decorated = prerender.ApplyDecorators(_lastRender.Decorators);
+                    RenderedComponent(new ComponentRerender
+                    {
+                        From = _lastRender.Render,
+                        To = decorated,
+                        OffsetX = _lastRender.OffsetX,
+                        OffsetY = _lastRender.OffsetY,
+                    }, cancellationTokenSource.Token);
+                    _lastRender.Prerender = prerender;
+                    _lastRender.Render = decorated;
+                }
+                finally
+                {
+                    _lastRender.RenderLock.Release();
+                }
             }
             finally
             {
@@ -67,6 +78,8 @@ namespace Heroes.UI.Console.Render
 
         public void Render(IGrid grid)
         {
+            cancellationTokenSource.Cancel();
+            cancellationTokenSource = new CancellationTokenSource();
             readerWriterLockSlim.EnterWriteLock();
             try
             {
@@ -138,7 +151,7 @@ namespace Heroes.UI.Console.Render
                         To = cell.Render,
                         OffsetX = cell.OffsetX,
                         OffsetY = cell.OffsetY,
-                    })));
+                    }, cancellationTokenSource.Token)));
                 }
 
                 Task.WaitAll(tasks);
@@ -149,7 +162,7 @@ namespace Heroes.UI.Console.Render
             }
         }
 
-        private void RenderedComponent(ComponentRerender dto)
+        private void RenderedComponent(ComponentRerender dto, CancellationToken cancellationToken)
         {
             var _batchBuilder = new StringBuilder(65536);
             for (int y = 0; y < dto.To.Height; y++)
@@ -176,6 +189,11 @@ namespace Heroes.UI.Console.Render
                     _batchBuilder.Append(to.Character);
                 }
             }
+
+            if (cancellationToken.IsCancellationRequested)
+            {
+                return;
+            };
 
             consoleLock.Wait();
             try

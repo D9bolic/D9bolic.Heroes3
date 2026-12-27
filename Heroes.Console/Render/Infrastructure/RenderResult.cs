@@ -16,5 +16,7 @@ namespace Heroes.UI.Console.Render.Infrastructure
         public int OffsetX { get; set; }
 
         public int OffsetY { get; set; }
+
+        public SemaphoreSlim RenderLock { get; } = new SemaphoreSlim(1, 1);
     }
 }
