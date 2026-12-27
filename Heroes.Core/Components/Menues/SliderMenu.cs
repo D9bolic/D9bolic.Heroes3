@@ -1,6 +1,7 @@
 ﻿
 using Gaming.Core;
 using Heroes.Core.Events;
+using Heroes.Core.Logic;
 
 namespace Heroes.Core.Components.Menues
 {
@@ -9,7 +10,7 @@ namespace Heroes.Core.Components.Menues
         IEnumerable<ISliderMenuItem> Items { get; }
     }
 
-    public class SliderMenu : ISliderMenu, IDisposable
+    public class SliderMenu : NotifierBase<ISliderMenu>, ISliderMenu, IDisposable
     {
         private readonly IEventBus eventBus;
         private readonly string channel;
@@ -74,11 +75,6 @@ namespace Heroes.Core.Components.Menues
                     options.ElementAt(currentItem.Index + 1).Select();
                     break;
             }
-            
-            eventBus.Publish(new ComponentRenderEvent
-            {
-                Component = this
-            });
         }
 
         public IEnumerable<ISliderMenuItem> Items => _items;

@@ -26,17 +26,17 @@ public class ConsoleAssetsStore : IAssetsStore
 
     private void SetupUnit(string name, string literal)
     {
-        _inMemoryStore.Add($"{name}", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Black, ConsoleColor.White, literal)));
-        _inMemoryStore.Add($"{name}:Ally", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Green, ConsoleColor.Black, literal)));
-        _inMemoryStore.Add($"{name}:Enemy", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Red, ConsoleColor.Black, literal)));
-        _inMemoryStore.Add($"{name}:Attack", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Black, ConsoleColor.Red, literal)));
-        _inMemoryStore.Add($"{name}:Selection", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Black, ConsoleColor.Green, literal)));
+        _inMemoryStore.Add($"{name}", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Black, RgbColor.White, literal)));
+        _inMemoryStore.Add($"{name}:Ally", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Green, RgbColor.Black, literal)));
+        _inMemoryStore.Add($"{name}:Enemy", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Red, RgbColor.Black, literal)));
+        _inMemoryStore.Add($"{name}:Attack", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Black, RgbColor.Red, literal)));
+        _inMemoryStore.Add($"{name}:Selection", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Black, RgbColor.Green, literal)));
     }
 
     private void SetupLandscape(string name, string literal)
     {
-        _inMemoryStore.Add($"{name}", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Yellow, ConsoleColor.Black, literal)));
-        _inMemoryStore.Add($"{name}:Selection", _consolePattern.Wrap(new ConsoleAsset(ConsoleColor.Black, ConsoleColor.Green, literal)));
+        _inMemoryStore.Add($"{name}", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Yellow, RgbColor.Black, literal)));
+        _inMemoryStore.Add($"{name}:Selection", _consolePattern.Wrap(new ConsoleAsset(RgbColor.Black, RgbColor.Green, literal)));
     }
 
     public IAsset GetAsset(IDrawableItem item)

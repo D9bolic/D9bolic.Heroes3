@@ -11,7 +11,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 
         public void MutateAsset(IColorEngine engine, ICell cell)
         {
-            engine.ForegroundColor = ConsoleColor.Green;
+            engine.ForegroundColor = RgbColor.Green;
         }
     }
 }

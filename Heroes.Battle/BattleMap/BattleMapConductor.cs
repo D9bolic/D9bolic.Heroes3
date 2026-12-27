@@ -1,7 +1,6 @@
 ﻿using Gaming.Core;
-using Heroes.Battle.BattleMap.Logic.Stores;
-using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Battle.BattleMap.Menues;
+using Heroes.Battle.BattleMap.Utils;
 using Heroes.Battle.Menues;
 using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
@@ -9,7 +8,7 @@ using Heroes.Core.Components.Menues;
 
 namespace Heroes.Battle.BattleMap
 {
-    public class BattleMapConductor : IConductor
+    public class BattleMapConductor : ConductorBase, IConductor
     {
 
         public BattleMapConductor(
@@ -36,6 +35,11 @@ namespace Heroes.Battle.BattleMap
                 {   infoPanelCell, mapCell, menuCell, },
                 {   trackerCell, null, null, }
             });
+
+            infoPanelCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(infoPanelCell);
+            mapCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(mapCell);
+            menuCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(menuCell);
+            trackerCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(trackerCell);
         }
 
         public string InputChannel => MapConstants.InputChannel;

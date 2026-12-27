@@ -1,8 +1,8 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.BattleMap.Logic.Engines.SelectionAssets;
 using Heroes.Battle.BattleMap.Logic.Stores;
-using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Core.Components;
+using Heroes.Core.Logic;
 
 namespace Heroes.Battle.BattleMap
 {
@@ -11,11 +11,11 @@ namespace Heroes.Battle.BattleMap
         ISelectedAsset Selection { get; }
     }
 
-    public class InfoPanelComponent : BattleComponentBase, IInfoPanelComponent, IDisposable
+    public class InfoPanelComponent : NotifierBase<IInfoPanelComponent>, IInfoPanelComponent, IDisposable
     {
         private readonly ISelectionStore selectionStore;
 
-        public InfoPanelComponent(ISelectionStore selectionStore, IEventBus eventBus) : base(eventBus)
+        public InfoPanelComponent(ISelectionStore selectionStore, IEventBus eventBus) 
         {
             this.selectionStore = selectionStore;
             selectionStore.PropertyChanged += Rerender;
@@ -25,6 +25,8 @@ namespace Heroes.Battle.BattleMap
         {
             selectionStore.PropertyChanged -= Rerender;
         }
+
+        private void Rerender(object? sender, System.ComponentModel.PropertyChangedEventArgs args) => OnPropertyChanged(x => x.Selection);
 
         public ISelectedAsset Selection => selectionStore.SelectedAsset ?? new EmptyAsset();
 

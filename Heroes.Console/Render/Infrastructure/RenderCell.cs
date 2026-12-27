@@ -13,6 +13,10 @@ public readonly record struct RgbColor(byte R, byte G, byte B)
 {
     public static readonly RgbColor Black = new(0, 0, 0);
     public static readonly RgbColor White = new(255, 255, 255);
+    public static readonly RgbColor Gray = new(128, 128, 128);
+    public static readonly RgbColor Red = new(255, 0, 0);
+    public static readonly RgbColor Green = new(0, 255, 0);
+    public static readonly RgbColor DarkGray = new(169, 169, 169);    
 }
 
 public readonly record struct RenderCell(

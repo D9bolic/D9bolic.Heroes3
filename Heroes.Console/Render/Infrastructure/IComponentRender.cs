@@ -1,5 +1,4 @@
 ﻿using Heroes.Core.Components.LogicalTree;
-using System.Drawing;
 
 namespace Heroes.UI.Console.Render;
 
@@ -43,9 +42,9 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
 
     public int CursorLeft => _left;
 
-    public ConsoleColor BackgroundColor { get; set; } = ConsoleColor.Black;
+    public RgbColor BackgroundColor { get; set; } = RgbColor.Black;
 
-    public ConsoleColor ForegroundColor { get; set; } = ConsoleColor.Gray;
+    public RgbColor ForegroundColor { get; set; } = RgbColor.Gray;
 
 
     public IRenderCell this[int col, int row]
@@ -106,7 +105,7 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
         {
             while (_buffer[y].Count < Width)
             {
-                _buffer[y].Add(new RenderCell(" ", ConsoleColor.Black, ConsoleColor.Gray));
+                _buffer[y].Add(new RenderCell(" ", RgbColor.Black, RgbColor.Gray));
             }
         }
     }

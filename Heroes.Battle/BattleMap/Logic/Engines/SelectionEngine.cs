@@ -3,7 +3,7 @@ using Heroes.Battle.BattleMap.Events;
 using Heroes.Battle.BattleMap.Logic.Engines.SelectionAssets;
 using Heroes.Battle.BattleMap.Logic.Stores;
 using Heroes.Battle.BattleMap.Mapping.Assets;
-using Heroes.Core.Events;
+using Heroes.Battle.BattleMap.Utils;
 using System.Drawing;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
@@ -105,7 +105,7 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             selectionStore.CurrentPoint = unit.Coordinate;
             selectionStore.SelectedAsset = new UnitSelectionAsset(unit);
             var enemies = battleStore.AttackerArmy.Contains(unit) ? battleStore.DefenderArmy : battleStore.AttackerArmy;
-            var nearPoints = unit.Coordinate.GetPointsInSquare(1).ToArray();
+            var nearPoints = unit.Coordinate.GetPointsInRadius(1).ToArray();
             List<Point> allowedPoints;
             if (unit.HasMoved)
             {
@@ -113,7 +113,7 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             }
             else
             {
-                allowedPoints = unit.Coordinate.GetPointsInSquare(unit.Unit.Initiative)
+                allowedPoints = unit.Coordinate.GetPointsInRadius(unit.Unit.Initiative)
                     .Where(x => IsInMap(x))
                     .ToList();
             }

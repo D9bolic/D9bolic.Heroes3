@@ -32,6 +32,8 @@ namespace Heroes.Battle.Menues
     {
         private readonly IEventBus eventBus;
 
+        public event ComponentChangedEventHandler ComponentChanged;
+
         public string InputChannel => "Battle.Map.Settings";
 
         public BattleSettingsConductor(IEventBus eventBus, IBattleSettings setting)

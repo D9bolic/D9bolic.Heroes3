@@ -7,8 +7,8 @@ public class RectangleConsoleAsset(ConsoleAsset asset)
 {
     public void Draw()
     {
-        var originBackground = ConsoleColor.Black;
-        var originColor = ConsoleColor.Gray;
+        var originBackground = RgbColor.Black;
+        var originColor = RgbColor.Gray;
         System.Console.BackgroundColor = originBackground;
         System.Console.ForegroundColor = originColor;
         var origRow = System.Console.CursorTop;

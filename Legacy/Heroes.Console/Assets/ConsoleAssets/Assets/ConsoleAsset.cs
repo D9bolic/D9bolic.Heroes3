@@ -1,10 +1,10 @@
 namespace Heroes.Console.Assets.ConsoleAssets.Assets;
 
-public class ConsoleAsset(ConsoleColor TextColor, ConsoleColor BackgroundColor, string Literal)
+public class ConsoleAsset(RgbColor TextColor, RgbColor BackgroundColor, string Literal)
     : ConsoleAssetBase, IAsset
 {
-    public ConsoleColor TextColor { get; } = TextColor;
-    public ConsoleColor BackgroundColor { get; } = BackgroundColor;
+    public RgbColor TextColor { get; } = TextColor;
+    public RgbColor BackgroundColor { get; } = BackgroundColor;
     public string Literal { get; } = Literal;
 
     public void Draw()

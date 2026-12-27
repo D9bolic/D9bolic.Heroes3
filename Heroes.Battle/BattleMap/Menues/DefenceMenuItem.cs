@@ -1,5 +1,6 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.BattleMap.Events;
+using Heroes.Battle.BattleMap.Utils;
 using Heroes.Core.Components.Menues;
 
 namespace Heroes.Battle.BattleMap.Menues

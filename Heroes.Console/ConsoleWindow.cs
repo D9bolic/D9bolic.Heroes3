@@ -6,6 +6,8 @@ using Heroes.Core.Events;
 using Heroes.Core.Utils;
 using Heroes.UI.Console.Render;
 using Heroes.UI.Console.Render.Common;
+using System.Collections.Concurrent;
+using System.ComponentModel;
 
 namespace Heroes.UI.Console
 {
@@ -14,6 +16,7 @@ namespace Heroes.UI.Console
         private readonly IRenderEngine engine;
         private readonly IConsoleMenuDispatcher menuDispatcher;
         private readonly Debouncer debouncer = new Debouncer();
+        protected ConcurrentDictionary<IGridCell, Debouncer> _debouncers = new();
 
         public ConsoleWindow(IEventBus eventBus, IMainMenu mainMenu, IRenderEngine renderFactory, IConsoleMenuDispatcher menuDispatcher) : base(eventBus, mainMenu)
         {
@@ -21,9 +24,10 @@ namespace Heroes.UI.Console
             this.menuDispatcher = menuDispatcher;
         }
 
-        protected override void OnComponentRendered(ComponentRenderEvent args)
+        protected override void OnComponentRendered(IGridCell args)
         {
-            Draw();
+            var debouncer = _debouncers.GetOrAdd(args, @ref => new Debouncer());
+            debouncer.Debounce(() => engine.RenderComponent(args, _components), 50);
         }
 
         protected override void OnConductorOpened(ConductorOpenedEvent args)

@@ -1,14 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Reflection;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-
-namespace Heroes.UI.Console.Render.Decorators
+﻿namespace Heroes.UI.Console.Render.Decorators
 {
     
-    internal class BorderDecorator : ConsoleRenderBase, IDecorator
+    internal class BorderDecorator : IDecorator
     {
         public const int ExtraRows = 2;
 
@@ -25,21 +18,21 @@ namespace Heroes.UI.Console.Render.Decorators
             var left = console.Width - 1;
             var top = console.Height - 1;
 
-            console[0, 0] = new RenderCell("┌", ConsoleColor.Black, ConsoleColor.Gray);
-            console[left, 0] = new RenderCell("┐", ConsoleColor.Black, ConsoleColor.Gray);
-            console[0, top] = new RenderCell("└", ConsoleColor.Black, ConsoleColor.Gray);
-            console[left, top] = new RenderCell("┘", ConsoleColor.Black, ConsoleColor.Gray);
+            console[0, 0] = new RenderCell("┌", RgbColor.Black, RgbColor.Gray);
+            console[left, 0] = new RenderCell("┐", RgbColor.Black, RgbColor.Gray);
+            console[0, top] = new RenderCell("└", RgbColor.Black, RgbColor.Gray);
+            console[left, top] = new RenderCell("┘", RgbColor.Black, RgbColor.Gray);
             for (int i = 1; i < left; i++)
             {
-                console[i, 0] = new RenderCell("-", ConsoleColor.Black, ConsoleColor.Gray);
-                console[i, top] = new RenderCell("-", ConsoleColor.Black, ConsoleColor.Gray);
+                console[i, 0] = new RenderCell("-", RgbColor.Black, RgbColor.Gray);
+                console[i, top] = new RenderCell("-", RgbColor.Black, RgbColor.Gray);
 
             }
 
             for (int i = 1; i < top; i++)
             {
-                console[0, i] = new RenderCell("|", ConsoleColor.Black, ConsoleColor.Gray);
-                console[left, i] = new RenderCell("|", ConsoleColor.Black, ConsoleColor.Gray);
+                console[0, i] = new RenderCell("|", RgbColor.Black, RgbColor.Gray);
+                console[left, i] = new RenderCell("|", RgbColor.Black, RgbColor.Gray);
             }
 
             return console;

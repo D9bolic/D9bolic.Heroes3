@@ -1,4 +1,4 @@
-﻿namespace Heroes.Battle.BattleMap
+﻿namespace Heroes.Battle.BattleMap.Utils
 {
     internal static class MapConstants
     {

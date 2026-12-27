@@ -31,8 +31,8 @@ namespace Heroes.UI.Console.Render.Common
             });
             var lines = items.Count();
             var maxCollumn = 0;
-            console.BackgroundColor = ConsoleColor.Black;
-            console.ForegroundColor = ConsoleColor.Gray;
+            console.BackgroundColor = RgbColor.Black;
+            console.ForegroundColor = RgbColor.Gray;
             for (int i = 0; i < lines; i++)
             {
                 var item = items.ElementAt(i);

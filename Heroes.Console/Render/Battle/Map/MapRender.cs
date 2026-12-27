@@ -1,5 +1,4 @@
 ﻿using Heroes.Battle.BattleMap;
-using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.UI.Console.Render.Assets;
 using Heroes.UI.Console.Render.Battle.Map.Mutators;
@@ -38,8 +37,8 @@ namespace Heroes.UI.Console.Render.Battle.Map
                 for (var x = 0; x < render.Collumns; x++)
                 {
                     var cell = map[x, y];
-                    var originBackground = ConsoleColor.Black;
-                    var originColor = ConsoleColor.Gray;
+                    var originBackground = RgbColor.Black;
+                    var originColor = RgbColor.Gray;
                     console.BackgroundColor = originBackground;
                     console.ForegroundColor = originColor;
                     var cellRow = console.CursorTop;

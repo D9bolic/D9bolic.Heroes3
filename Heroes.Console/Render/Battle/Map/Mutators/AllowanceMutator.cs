@@ -12,12 +12,12 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
         public void MutateAsset(IColorEngine engine, ICell cell)
         {
             var originColor = engine.ForegroundColor;
-            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : originColor;
+            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? RgbColor.Red : originColor;
         }
 
         public void MutateBorder(IColorEngine engine, ICell cell)
         {
-            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : ConsoleColor.Green;
+            engine.ForegroundColor = cell.Mutations.Contains(Mutations.Enemy) ? RgbColor.Red : RgbColor.Green;
         }
     }
 }

@@ -6,6 +6,7 @@ using Heroes.Battle.Test;
 using Heroes.Core;
 using Microsoft.Extensions.DependencyInjection;
 
+Console.CursorVisible = false;
 var services = new ServiceCollection();
 services
     .WithCoreLogic()

@@ -2,7 +2,7 @@
 
 public interface IColorEngine
 {
-    public ConsoleColor BackgroundColor { get; set; }
+    public RgbColor BackgroundColor { get; set; }
 
-    public ConsoleColor ForegroundColor { get; set; }
+    public RgbColor ForegroundColor { get; set; }
 }

@@ -2,7 +2,6 @@
 using Heroes.Battle.BattleMap.Events;
 using Heroes.Battle.BattleMap.Logic.Stores;
 using Heroes.Battle.BattleMap.Mapping.Assets;
-using Heroes.Core.Events;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {

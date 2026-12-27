@@ -1,8 +1,5 @@
 ﻿using Gaming.Core;
-using System;
-using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Text;
+using Heroes.Core.Logic;
 
 namespace Heroes.Core.Components.Menues
 {
@@ -11,7 +8,7 @@ namespace Heroes.Core.Components.Menues
         IEnumerable<IMenuItem> Options { get; }
     }
 
-    public class MainMenu : IMainMenu
+    public class MainMenu : NotifierBase<IMainMenu>, IMainMenu
     {
         public IEnumerable<IMenuItem> Options { get; }
 

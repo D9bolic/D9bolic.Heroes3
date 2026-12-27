@@ -35,8 +35,8 @@ namespace Heroes.UI.Console.Render.Common
             {
                 var item = items.ElementAt(i);
 
-                var originBackground = ConsoleColor.Black;
-                var originColor = ConsoleColor.Gray;
+                var originBackground = RgbColor.Black;
+                var originColor = RgbColor.Gray;
                 console.BackgroundColor = originBackground;
                 console.ForegroundColor = originColor;
                 var text = $"{item.ConsoleItem.Index}) {item.MenuItem.Caption}";

@@ -42,7 +42,7 @@
             VerticalAlligment = verticalAlligment;
         }
 
-        public IComponent? Component { get; init; } = null;
+        public IComponent Component { get; init; }
 
         public CellsSpan Span { get; init; } = CellsSpan.None;
 

@@ -2,7 +2,7 @@
 using Heroes.Battle.BattleMap.Events;
 using Heroes.Battle.BattleMap.Logic.Stores;
 using Heroes.Battle.BattleMap.Mapping.Assets;
-using Heroes.Core.Components;
+using Heroes.Battle.BattleMap.Utils;
 using Heroes.Core.Events;
 using Heroes.Core.Units;
 using System.Drawing;

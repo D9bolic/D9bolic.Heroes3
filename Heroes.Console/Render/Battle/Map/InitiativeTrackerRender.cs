@@ -32,8 +32,8 @@ namespace Heroes.UI.Console.Render.Battle.Map
             var currentRow = 0;
             for (int i = 0; i < units; i++)
             {
-                var originBackground = ConsoleColor.Black;
-                var originColor = ConsoleColor.Gray;
+                var originBackground = RgbColor.Black;
+                var originColor = RgbColor.Gray;
                 console.BackgroundColor = originBackground;
                 console.ForegroundColor = originColor;
                 var element = asset.ElementAt(i);
@@ -43,12 +43,12 @@ namespace Heroes.UI.Console.Render.Battle.Map
                 if (tracker.ActiveUnit is not null )
                 {
                     if (tracker.ActiveUnit == element){
-                        console.BackgroundColor = ConsoleColor.Green;
-                        console.ForegroundColor = ConsoleColor.Black;
+                        console.BackgroundColor = RgbColor.Green;
+                        console.ForegroundColor = RgbColor.Black;
                     }
                     else
                     {
-                        console.ForegroundColor = tracker.ActiveUnit.Hero == element.Hero ? ConsoleColor.Green : ConsoleColor.Red;
+                        console.ForegroundColor = tracker.ActiveUnit.Hero == element.Hero ? RgbColor.Green : RgbColor.Red;
                     }
                 }
 

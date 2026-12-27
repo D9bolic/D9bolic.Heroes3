@@ -1,8 +1,9 @@
 ﻿using Gaming.Core;
+using Heroes.Core.Logic;
 
 namespace Heroes.Core.Components.Menues
 {
-    public abstract class MenuItemBase : IMenuItem, IDisposable
+    public abstract class MenuItemBase : NotifierBase<IMenuItem>, IMenuItem, IDisposable
     {
         protected readonly IEventBus EventBus;
 

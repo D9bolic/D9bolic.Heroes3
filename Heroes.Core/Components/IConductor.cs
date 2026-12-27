@@ -8,5 +8,12 @@ namespace Heroes.Core.Components
         IGrid Components { get; }
 
         string InputChannel { get; }
+
+        event ComponentChangedEventHandler ComponentChanged;
     }
+
+
+    /// event raised when a property is changed on a component.
+    /// </summary>
+    public delegate void ComponentChangedEventHandler(IGridCell component);
 }

@@ -13,11 +13,11 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
         {
             if (cell.Mutations.Contains(Mutations.Allowed))
             {
-                engine.BackgroundColor = cell.Mutations.Contains(Mutations.Enemy) ? ConsoleColor.Red : ConsoleColor.Green;
+                engine.BackgroundColor = cell.Mutations.Contains(Mutations.Enemy) ? RgbColor.Red : RgbColor.Green;
             }
             else
             {
-                engine.BackgroundColor = ConsoleColor.DarkGray;
+                engine.BackgroundColor = RgbColor.DarkGray;
             }
 
         }

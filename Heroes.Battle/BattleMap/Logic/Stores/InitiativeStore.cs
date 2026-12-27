@@ -1,16 +1,16 @@
 ﻿using Heroes.Battle.BattleMap.Mapping.Assets;
-using System.ComponentModel;
+using Heroes.Core.Logic;
 
 namespace Heroes.Battle.BattleMap.Logic.Stores
 {
-    public interface IInitiativeStore : IAbstractBattleStore<IInitiativeStore>
+    public interface IInitiativeStore : IAbstractNorifier<IInitiativeStore>
     {
         UnitBattleAsset? ActiveUnit { get; set; }
 
         Queue<UnitBattleAsset> Order { get; set; }
     }
 
-    public class InitiativeStore : BattleStoreBase<IInitiativeStore>, IInitiativeStore
+    public class InitiativeStore : NotifierBase<IInitiativeStore>, IInitiativeStore
     {
         public UnitBattleAsset ActiveUnit { get; set; }
 

@@ -3,7 +3,6 @@ using Heroes.UI.Console.Render;
 using Heroes.UI.Console.Render.Assets;
 using Heroes.UI.Console.Render.Battle.Map.Mutators;
 using Heroes.UI.Console.Render.Common;
-using Heroes.UI.Console.Render.Decorators;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Heroes.Core

@@ -1,8 +1,8 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.BattleMap.Logic.Stores;
-using Heroes.Battle.BattleMap.Mapping;
 using Heroes.Battle.BattleMap.Mapping.Assets;
 using Heroes.Core.Components;
+using Heroes.Core.Logic;
 
 namespace Heroes.Battle.BattleMap
 {
@@ -13,11 +13,11 @@ namespace Heroes.Battle.BattleMap
         UnitBattleAsset? ActiveUnit { get; }
     }
 
-    public class InitiativeTrackerComponent : BattleComponentBase, IInitiativeTrackerComponent, IDisposable
+    public class InitiativeTrackerComponent : NotifierBase<IInitiativeTrackerComponent>, IInitiativeTrackerComponent, IDisposable
     {
         private readonly IInitiativeStore store;
 
-        public InitiativeTrackerComponent(IInitiativeStore store, IEventBus eventBus) : base(eventBus)
+        public InitiativeTrackerComponent(IInitiativeStore store, IEventBus eventBus)
         {
             this.store = store;
             store.PropertyChanged += Rerender;
@@ -28,6 +28,7 @@ namespace Heroes.Battle.BattleMap
             store.PropertyChanged -= Rerender;
         }
 
+        private void Rerender(object? sender, System.ComponentModel.PropertyChangedEventArgs args) => OnPropertyChanged(x => x.ActiveUnit);
 
         public Queue<UnitBattleAsset> Order => store.Order ?? new Queue<UnitBattleAsset>();
 

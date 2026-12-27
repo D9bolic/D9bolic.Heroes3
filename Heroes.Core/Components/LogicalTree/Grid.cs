@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace Heroes.Core.Components.LogicalTree
+﻿namespace Heroes.Core.Components.LogicalTree
 {
     public interface IGrid
     {

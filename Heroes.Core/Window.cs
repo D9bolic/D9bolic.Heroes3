@@ -1,5 +1,6 @@
 ﻿using Gaming.Core;
 using Heroes.Core.Components;
+using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
 
@@ -28,20 +29,21 @@ namespace Heroes.Core
             MainMenu = mainMenu;
             _eventBus.Subscribe<ConductorOpenedEvent>(OnConductorOpened);
             _eventBus.Subscribe<ConductorClosedEvent>(OnConductorClosed);
-            _eventBus.Subscribe<ComponentRenderEvent>(OnComponentRendered);
         }
 
-        protected abstract void OnComponentRendered(ComponentRenderEvent args);
+        protected abstract void OnComponentRendered(IGridCell args);
 
         protected virtual void OnConductorOpened(ConductorOpenedEvent args)
         {
             conductors.Enqueue(args.Conductor);
             Conductor = args.Conductor;
+            Conductor.ComponentChanged += OnComponentRendered;
         }
 
         protected virtual void OnConductorClosed(ConductorClosedEvent args)
         {
-            conductors.Dequeue();
+            var previous = conductors.Dequeue();
+            previous.ComponentChanged -= OnComponentRendered;
         }
     }
 }

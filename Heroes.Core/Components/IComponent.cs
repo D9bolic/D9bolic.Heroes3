@@ -1,6 +1,8 @@
-﻿namespace Heroes.Core.Components
+﻿using System.ComponentModel;
+
+namespace Heroes.Core.Components
 {
-    public interface IComponent
+    public interface IComponent : INotifyPropertyChanged
     {
 
     }

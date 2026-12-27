@@ -1,215 +1,191 @@
 ﻿using Heroes.Core.Components.LogicalTree;
-using Heroes.UI.Console.Render.Decorators;
-using System.ComponentModel;
-using System.Drawing;
-using System.Reflection;
+using Heroes.UI.Console.Render.Infrastructure;
+using System.Collections.Concurrent;
+using System.Text;
 
 namespace Heroes.UI.Console.Render
 {
     internal interface IRenderEngine
     {
+        void RenderComponent(IGridCell component, IGrid grid);
+
         void Render(IGrid grid);
     }
 
-    internal class ConsoleRenderEngine : ConsoleRenderBase, IRenderEngine
+    internal class ConsoleRenderEngine : IRenderEngine
     {
         private readonly IEnumerable<IComponentRender> _renders;
+
+        private readonly ConcurrentDictionary<Type, IComponentRender> RendersCache = new();
+
+        private readonly ConcurrentDictionary<Type, RenderResult> LastRender = new();
+
+        private SemaphoreSlim consoleLock = new SemaphoreSlim(1, 1);
+
+        private ReaderWriterLockSlim readerWriterLockSlim = new ReaderWriterLockSlim();
 
         public ConsoleRenderEngine(IEnumerable<IComponentRender> renders)
         {
             _renders = renders;
         }
 
+        public void RenderComponent(IGridCell component, IGrid grid)
+        {
+            readerWriterLockSlim.EnterUpgradeableReadLock();
+            try
+            {
+                var type = component.Component.GetType();
+                if (!LastRender.TryGetValue(type, out var _lastRender))
+                {
+                    Render(grid);
+                    return;
+                }
+
+                var prerender = RendersCache[type].Render(component);
+                if (_lastRender.Prerender.Width < prerender.Width || _lastRender.Prerender.Height < prerender.Height)
+                {
+                    Render(grid);
+                    return;
+                }
+
+                var decorated = prerender.ApplyDecorators(_lastRender.Decorators);
+                RenderedComponent(new ComponentRerender
+                {
+                    From = _lastRender.Render,
+                    To = decorated,
+                    OffsetX = _lastRender.OffsetX,
+                    OffsetY = _lastRender.OffsetY,
+                });
+                _lastRender.Prerender = prerender;
+                _lastRender.Render = decorated;
+            }
+            finally
+            {
+                readerWriterLockSlim.ExitUpgradeableReadLock();
+            }
+        }
+
         public void Render(IGrid grid)
         {
-            System.Console.Clear();
-
-            System.Console.Write("\x1b[3J");
-            var renderedGrid = new IRenderedComponent[grid.Columns, grid.Rows];
-            for (int y = 0; y < grid.Rows; y++)
+            readerWriterLockSlim.EnterWriteLock();
+            try
             {
-                for (int x = 0; x < grid.Columns; x++)
+                System.Console.Clear();
+
+                System.Console.Write("\x1b[3J");
+                LastRender.Clear();
+                var renderedGrid = new RenderResult[grid.Columns, grid.Rows];
+                for (int y = 0; y < grid.Rows; y++)
                 {
-                    var cell = grid[x, y];
-                    if (cell is null)
+                    for (int x = 0; x < grid.Columns; x++)
                     {
-                        renderedGrid[x, y] = new VirtualConsole();
-                        continue;
-                    }
-
-                    var render = _renders
-                        .FirstOrDefault(x => x.ApplicableType.IsAssignableFrom(cell.Component.GetType()));
-
-                    if (render is null)
-                    {
-                        renderedGrid[x, y] = new VirtualConsole();
-                        continue;
-                    }
-
-                    var componentSize = render.Render(cell);
-                    renderedGrid[x, y] = componentSize;
-                }
-            }
-
-            renderedGrid = renderedGrid.Decorate(grid);
-            var currentRow = 0;
-            for (int y = 0; y < renderedGrid.GetRows(); y++)
-            {
-                var height = 0;
-                var width = 0;
-
-                SetCursorPosition(0, currentRow);
-                for (int x = 0; x < renderedGrid.GetCollumns(); x++)
-                {
-                    var renderedComponent = renderedGrid[x, y];
-
-                    for (int h = 0; h < renderedComponent.Height; h++)
-                    {
-                        SetCursorPosition(width, currentRow + h);
-                        for (int w = 0; w < renderedComponent.Width; w++)
+                        var cell = grid[x, y];
+                        if (cell is null)
                         {
-                            var cell = renderedComponent[w, h];
-                            System.Console.BackgroundColor = cell.BackgroundColor;
-                            System.Console.ForegroundColor = cell.ForegroundColor;
-                            System.Console.Write(cell.Character);
+                            continue;
                         }
+                        var componentRender = RendersCache.GetOrAdd(cell.Component.GetType(), type => _renders
+                            .First(x => x.ApplicableType.IsAssignableFrom(type)));
+
+
+                        var prerender = componentRender.Render(cell);
+                        renderedGrid[x, y] = new RenderResult
+                        {
+                            Component = cell.Component!,
+                            Prerender = prerender,
+                        };
+                        LastRender.TryAdd(cell.Component.GetType(), renderedGrid[x, y]);
                     }
-                    width += renderedComponent.Width;
-                    height = Math.Max(height, renderedComponent.Height);
                 }
 
-                currentRow += height;
-            }
-        }
-    }
+                renderedGrid = renderedGrid.Decorate();
+                var currentRow = 0;
 
-    record WidthCalculation(IDecorator[] Single, IDecorator Span);
-
-    internal static class GridExtensions
-    {
-        public static int GetRows(this IRenderedComponent[,] cells) => cells.GetLength(1);
-
-        public static int GetCollumns(this IRenderedComponent[,] cells) => cells.GetLength(0);
-
-        public static IRenderedComponent[,] Decorate(this IRenderedComponent[,] renderedGrid, IGrid grid)
-        {
-
-            var hightDecorators = renderedGrid.GetHightDecorators();
-            var widthDecorators = renderedGrid.GetWidthDecorators();
-
-            var borderDecorator = new BorderDecorator();
-            var spanBorderAlligment = new HorizontalAlligmentDecorator((renderedGrid.GetCollumns() - 1) * BorderDecorator.ExtraRows, AlligmentDemension.Relative);
-            for (int y = 0; y < renderedGrid.GetRows(); y++)
-            {
-                var hightDecoratortion = hightDecorators[y];
-                for (int x = 0; x < renderedGrid.GetCollumns(); x++)
+                var _batchBuilder = new StringBuilder(65536);
+                for (int y = 0; y < renderedGrid.GetRows(); y++)
                 {
-                    var renderedComponent = renderedGrid[x, y];
-                    var cell = grid[x, y];
+                    var height = 0;
+                    var width = 0;
+
+                    for (int x = 0; x < renderedGrid.GetCollumns(); x++)
+                    {
+                        var renderedComponent = renderedGrid[x, y];
+                        if (renderedComponent is null)
+                        {
+                            continue;
+                        }
+
+                        renderedComponent.OffsetX = width;
+                        renderedComponent.OffsetY = currentRow;
+                        width += renderedComponent.Render.Width;
+                        height = Math.Max(height, renderedComponent.Render.Height);
+                    }
+
+                    currentRow += height;
+                }
+
+                var tasks = new List<Task>();
+                foreach (var cell in renderedGrid)
+                {
                     if (cell is null)
                     {
-                        renderedGrid[x, y] = new VirtualConsole();
                         continue;
                     }
 
-                    if (renderedComponent.Span == CellsSpan.None)
+                    tasks.Add(Task.Run(() => RenderedComponent(new ComponentRerender
                     {
-                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[]
-                        {
-                            hightDecoratortion,
-                            widthDecorators.Single[x],
-                            borderDecorator,
-                        });
-                    }
-                    else
-                    {
-                        renderedGrid[x, y] = renderedComponent.ApplyDecorators(new[]
-                        {
-                            hightDecoratortion,
-                            widthDecorators.Span,
-                            spanBorderAlligment,
-                            borderDecorator });
-                    }
+                        From = new VirtualConsole(),
+                        To = cell.Render,
+                        OffsetX = cell.OffsetX,
+                        OffsetY = cell.OffsetY,
+                    })));
                 }
+
+                Task.WaitAll(tasks);
             }
-
-            return renderedGrid;
-        }
-
-        public static IRenderedComponent ApplyDecorators(this IRenderedComponent component, IEnumerable<IDecorator> decorators)
-        {
-            return decorators.Aggregate(
-                component,
-                (current, decorator) => decorator.Decorate(current)
-            );
-        }
-
-        public static WidthCalculation GetWidthDecorators(this IRenderedComponent[,] renderedGrid)
-        {
-            var singleResult = new int[renderedGrid.GetCollumns()];
-            for (int x = 0; x < renderedGrid.GetCollumns(); x++)
+            finally
             {
-                for (int y = 0; y < renderedGrid.GetRows(); y++)
+                readerWriterLockSlim.ExitWriteLock();
+            }
+        }
+
+        private void RenderedComponent(ComponentRerender dto)
+        {
+            var _batchBuilder = new StringBuilder(65536);
+            for (int y = 0; y < dto.To.Height; y++)
+            {
+                for (int x = 0; x < dto.To.Width; x++)
                 {
-                    if (renderedGrid[x, y].Span == CellsSpan.Rows)
+                    var from = dto.From.Width <= x || dto.From.Height <= y
+                        ? new RenderCell("\0", RgbColor.Black, RgbColor.Black)
+                        : dto.From[x, y];
+                    var to = dto.To[x, y];
+
+                    if (from.BackgroundColor == to.BackgroundColor &&
+                        from.ForegroundColor == to.ForegroundColor && 
+                        from.Character == to.Character)
                     {
                         continue;
                     }
 
-                    singleResult[x] = Math.Max(singleResult[x], renderedGrid[x, y].Width);
+                    var fg = to.ForegroundColor;
+                    var bg = to.BackgroundColor;
+                    _batchBuilder.Append($"\x1b[{dto.OffsetY + y + 1};{dto.OffsetX + x + 1}H");
+                    _batchBuilder.Append($"\x1b[38;2;{fg.R};{fg.G};{fg.B}m");
+                    _batchBuilder.Append($"\x1b[48;2;{bg.R};{bg.G};{bg.B}m");
+                    _batchBuilder.Append(to.Character);
                 }
             }
 
-            var spanResult = 0;
-            for (int x = 0; x < renderedGrid.GetCollumns(); x++)
+            consoleLock.Wait();
+            try
             {
-                for (int y = 0; y < renderedGrid.GetRows(); y++)
-                {
-                    if (renderedGrid[x, y].Span != CellsSpan.Rows)
-                    {
-                        continue;
-                    }
-
-                    spanResult = Math.Max(spanResult, renderedGrid[x, y].Width);
-                }
+                System.Console.Out.Write(_batchBuilder);
             }
-
-            var composedSingles = singleResult.Sum();
-            if (spanResult > composedSingles)
+            finally 
             {
-                var diff = spanResult - composedSingles;
-                (int quotient, int remainder) = Math.DivRem(diff, singleResult.Count());
-                for (int i = 0; i < singleResult.Length; i++)
-                {
-                    singleResult[i] = singleResult[i] + quotient;
-                }
-
-                for (int i = 0; i < remainder; i++)
-                {
-                    singleResult[i] = singleResult[i] + 1;
-                }
+                consoleLock.Release(); 
             }
-            else
-            {
-                spanResult = composedSingles;
-            }
-
-            var singleCalculation = singleResult.Select(x => new HorizontalAlligmentDecorator(x)).ToArray();
-            return new WidthCalculation(singleCalculation, new HorizontalAlligmentDecorator(spanResult));
-        }
-
-        public static IDecorator[] GetHightDecorators(this IRenderedComponent[,] renderedGrid)
-        {
-            var result = new int[renderedGrid.GetRows()];
-            for (int y = 0; y < renderedGrid.GetRows(); y++)
-            {
-                for (int x = 0; x < renderedGrid.GetCollumns(); x++)
-                {
-                    result[y] = Math.Max(result[y], renderedGrid[x, y].Height);
-                }
-            }
-
-            return result.Select(x => new VerticalAlligmentDecorator(x)).ToArray();
         }
     }
 }

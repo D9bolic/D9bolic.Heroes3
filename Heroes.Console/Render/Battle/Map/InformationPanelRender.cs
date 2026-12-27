@@ -19,8 +19,8 @@ namespace Heroes.UI.Console.Render.Battle.Map
             var maxCollumn = 0;
             var currentCol = 0;
             var lines = asset.Payload.Count();
-            var originBackground = ConsoleColor.Black;
-            var originColor = ConsoleColor.Gray;
+            var originBackground = RgbColor.Black;
+            var originColor = RgbColor.Gray;
             console.BackgroundColor = originBackground;
             console.ForegroundColor = originColor;
             for (int i = 0; i < lines; i++)
