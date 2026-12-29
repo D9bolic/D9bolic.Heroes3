@@ -1,5 +1,5 @@
-﻿using Heroes.Battle.BattleMap;
-using Heroes.Core.Components;
+﻿using Heroes.Core.Components;
+using Heroes.Core.Components.List;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
 using System.Xml.Linq;
