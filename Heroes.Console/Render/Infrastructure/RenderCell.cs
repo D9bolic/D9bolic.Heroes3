@@ -1,12 +1,8 @@
 ﻿namespace Heroes.UI.Console.Render;
 
-public interface IRenderCell
+public interface IRenderCell : IColorEngine
 {
     string Character { get; }
-
-    RgbColor BackgroundColor { get; }
-
-    RgbColor ForegroundColor { get; }
 }
 
 public readonly record struct RgbColor(byte R, byte G, byte B)
@@ -19,7 +15,7 @@ public readonly record struct RgbColor(byte R, byte G, byte B)
     public static readonly RgbColor DarkGray = new(169, 169, 169);    
 }
 
-public readonly record struct RenderCell(
+public record struct RenderCell(
     string Character,
     RgbColor BackgroundColor,
     RgbColor ForegroundColor) : IRenderCell;

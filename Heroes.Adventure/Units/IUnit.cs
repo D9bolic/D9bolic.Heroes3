@@ -1,7 +1,10 @@
 
+using Heroes.Core.Components;
+using Heroes.Core.Logic;
+
 namespace Heroes.Battle.Units.Army;
 
-public interface IAsset
+public interface IAsset : IComponent
 {
     string Id { get; }
 }
@@ -25,7 +28,7 @@ public interface IUnit : IAsset
     bool IsRanger { get; }
 }
 
-public class Unit: IUnit
+public class Unit: NotifierBase<IUnit>, IUnit
 {
     public string Id { get; set; }
 

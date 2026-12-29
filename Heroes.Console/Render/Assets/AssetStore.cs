@@ -15,6 +15,7 @@ namespace Heroes.UI.Console.Render.Assets
             {"Units.Army.Castle:Griffin", "g" },
             {"Units.Army.Castle:Elf", "e" },
             {"Battle.Map.Landscape.Rock", "R" },
+            {"Battle.Map.Lanscape.Empty", " " },
         };
 
         public string ResolveAsset(IAsset asset)

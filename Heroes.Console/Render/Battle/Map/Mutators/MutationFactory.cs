@@ -4,8 +4,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
     internal interface IMapMutator
     {
-
-        void RenderBorder(IColorEngine engine, ICellComponent cell, Action render);
+        IRenderCell RenderBorder(IRenderCell engine, ICellComponent cell);
 
         void RenderAsset(IColorEngine engine, ICellComponent cell, Action render);
     }
@@ -37,7 +36,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
             engine.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(IColorEngine engine, ICellComponent cell, Action render)
+        public IRenderCell RenderBorder(IRenderCell engine, ICellComponent cell)
         {
             var applicableMutators = borderMutators.Where(mutator => mutator.IsApplicable(cell));
 
@@ -48,9 +47,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
                 mutator.MutateBorder(engine, cell);
             }
 
-            render();
-            engine.BackgroundColor = originBackground;
-            engine.ForegroundColor = originColor;
+            return engine;
         }
     }
 }

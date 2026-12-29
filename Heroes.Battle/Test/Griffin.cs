@@ -1,4 +1,5 @@
 using Heroes.Battle.Units.Army;
+using System.ComponentModel;
 
 namespace Heroes.Battle.Test;
 
@@ -21,6 +22,12 @@ public class Griffin : IUnit
     public int Defence => 10;
 
     public bool IsRanger => false;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public void Dispose()
+    {
+    }
 }
 
 public class Elf : IUnit
@@ -42,4 +49,10 @@ public class Elf : IUnit
     public int Defence => 7;
 
     public bool IsRanger => true;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public void Dispose()
+    {
+    }
 }

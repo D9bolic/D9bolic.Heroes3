@@ -27,5 +27,6 @@ namespace Heroes.Core.Logic
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(member.Member.Name));
         }
 
+        public virtual void Dispose() { }
     }
 }

@@ -18,11 +18,11 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
         EnsureSize(width, height);
     }
 
-    public VirtualConsole(Style style) : this(0,0, style)
+    public VirtualConsole(Style style) : this(0, 0, style)
     {
     }
 
-    public VirtualConsole(int width, int height, Style style) 
+    public VirtualConsole(int width, int height, Style style)
     {
         if (width < 0 || height < 0)
             throw new ArgumentOutOfRangeException("Must be not negative demensions.");
@@ -72,19 +72,31 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
         _left = left;
         _top = top;
 
-        try
+        EnsureSize(_left + from.Width, _top + from.Height);
+        for (int h = 0; h < from.Height; h++)
         {
-            EnsureSize(_left + from.Width, _top + from.Height);
-            for (int h = 0; h < from.Height; h++)
+            for (int w = 0; w < from.Width; w++)
             {
-                for (int w = 0; w < from.Width; w++)
-                {
-                    _buffer[top + h][left + w] = from[w, h];
-                }
+                _buffer[top + h][left + w] = from[w, h];
             }
         }
-        catch (Exception ex) {
-            var i = 1;
+    }
+
+    public void CopyFromWithoutFormating(int left, int top, IRenderedComponent from)
+    {
+        if (left < 0 || top < 0)
+            throw new ArgumentOutOfRangeException("Coordinates must be non negative.");
+
+        _left = left;
+        _top = top;
+
+        EnsureSize(_left + from.Width, _top + from.Height);
+        for (int h = 0; h < from.Height; h++)
+        {
+            for (int w = 0; w < from.Width; w++)
+            {
+                _buffer[top + h][left + w] = new RenderCell(from[w, h].Character, BackgroundColor, ForegroundColor);
+            }
         }
     }
 

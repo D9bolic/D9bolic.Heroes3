@@ -19,15 +19,15 @@
             console[left, top] = new RenderCell("┘", RgbColor.Black, RgbColor.Gray);
             for (int i = 1; i < left; i++)
             {
-                console[i, 0] = new RenderCell("-", RgbColor.Black, RgbColor.Gray);
-                console[i, top] = new RenderCell("-", RgbColor.Black, RgbColor.Gray);
+                console[i, 0] = new RenderCell("─", RgbColor.Black, RgbColor.Gray);
+                console[i, top] = new RenderCell("─", RgbColor.Black, RgbColor.Gray);
 
             }
 
             for (int i = 1; i < top; i++)
             {
-                console[0, i] = new RenderCell("|", RgbColor.Black, RgbColor.Gray);
-                console[left, i] = new RenderCell("|", RgbColor.Black, RgbColor.Gray);
+                console[0, i] = new RenderCell("│", RgbColor.Black, RgbColor.Gray);
+                console[left, i] = new RenderCell("│", RgbColor.Black, RgbColor.Gray);
             }
 
             return console;

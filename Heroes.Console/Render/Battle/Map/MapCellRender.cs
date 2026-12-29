@@ -1,20 +1,20 @@
 ﻿using Heroes.Battle.BattleMap;
 using Heroes.Battle.BattleMap.Mapping.Models;
+using Heroes.Battle.Units.Army;
 using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
-using Heroes.UI.Console.Render.Assets;
 using Heroes.UI.Console.Render.Battle.Map.Mutators;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {
     internal class MapCellRender : IComponentRender
     {
-        private readonly IAssetStore assetStore;
+        private readonly IRenderStore renderStore;
         private readonly IMapMutator mutator;
 
-        public MapCellRender(IAssetStore assetStore, IMapMutator mutator)
+        public MapCellRender(IRenderStore renderStore, IMapMutator mutator)
         {
-            this.assetStore = assetStore;
+            this.renderStore = renderStore;
             this.mutator = mutator;
         }
 
@@ -24,37 +24,41 @@ namespace Heroes.UI.Console.Render.Battle.Map
         {
             var cell = (component as ICellComponent)!;
 
-            var console = new VirtualConsole(style);
-            var origRow = 0;
-            var origCol = 0;
-            var originBackground = RgbColor.Black;
-            var originColor = RgbColor.Gray;
-            console.BackgroundColor = originBackground;
-            console.ForegroundColor = originColor;
-            var cellRow = console.CursorTop;
-            var cellColl = console.CursorLeft;
+            var asset = cell.Asset as IAsset ?? new EmptyLanscape();
+            var render = renderStore.GetRender(asset, renders);
+            var renderedAsset = render.Render(asset, style, renders);
+            var console = new VirtualConsole(renderedAsset.Width + 2, renderedAsset.Height + 2, style)
+            {
+                BackgroundColor = RgbColor.Black,
+                ForegroundColor = RgbColor.Gray
+            };
 
-            mutator.RenderBorder(console, cell, () => console.Write("┌─┐"));
+            var left = console.Width - 1;
+            var top = console.Height - 1;
 
-            console.SetCursorPosition(cellColl, cellRow + 1);
-            mutator.RenderBorder(console, cell, () => console.Write("│"));
+            console[0, 0] = mutator.RenderBorder(new RenderCell("┌", RgbColor.Black, RgbColor.Gray), cell);
+            console[left, 0] = mutator.RenderBorder(new RenderCell("┐", RgbColor.Black, RgbColor.Gray), cell);
+            console[0, top] = mutator.RenderBorder(new RenderCell("└", RgbColor.Black, RgbColor.Gray), cell);
+            console[left, top] = mutator.RenderBorder(new RenderCell("┘", RgbColor.Black, RgbColor.Gray), cell);
+            for (int i = 1; i < left; i++)
+            {
+                console[i, 0] = mutator.RenderBorder(new RenderCell("─", RgbColor.Black, RgbColor.Gray), cell);
+                console[i, top] = mutator.RenderBorder(new RenderCell("─", RgbColor.Black, RgbColor.Gray), cell);
 
+            }
+
+            for (int i = 1; i < top; i++)
+            {
+                console[0, i] = mutator.RenderBorder(new RenderCell("│", RgbColor.Black, RgbColor.Gray), cell);
+                console[left, i] = mutator.RenderBorder(new RenderCell("│", RgbColor.Black, RgbColor.Gray), cell);
+            }
+
+            
             mutator.RenderAsset(console, cell, () =>
             {
-                if (cell.Asset is not null)
-                {
-                    console.Write(assetStore.ResolveAsset(cell.Asset!));
-                }
-                else
-                {
-                    console.Write($" ");
-                }
+                console.CopyFromWithoutFormating(1, 1, renderedAsset);
             });
-
-            mutator.RenderBorder(console, cell, () => console.Write($"│"));
-
-            console.SetCursorPosition(cellColl, cellRow + 2);
-            mutator.RenderBorder(console, cell, () => console.Write("└─┘"));
+            
 
             return console;
         }

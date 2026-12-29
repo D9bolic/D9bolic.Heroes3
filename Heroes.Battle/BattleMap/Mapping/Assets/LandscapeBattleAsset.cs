@@ -1,4 +1,5 @@
 ﻿using Heroes.Battle.BattleMap.Mapping.Models;
+using System.ComponentModel;
 using System.Drawing;
 
 namespace Heroes.Battle.BattleMap.Mapping.Assets
@@ -10,5 +11,12 @@ namespace Heroes.Battle.BattleMap.Mapping.Assets
         public Point Coordinate { get; set; }
 
         public ILandscape Landscape => landscape;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public void Dispose()
+        {
+            landscape.Dispose();
+        }
     }
 }

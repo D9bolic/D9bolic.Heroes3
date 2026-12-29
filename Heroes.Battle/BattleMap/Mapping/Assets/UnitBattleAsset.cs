@@ -1,5 +1,6 @@
 ﻿using Heroes.Battle.Units.Army;
 using Heroes.Core.Units;
+using System.ComponentModel;
 using System.Drawing;
 
 namespace Heroes.Battle.BattleMap.Mapping.Assets
@@ -19,5 +20,11 @@ namespace Heroes.Battle.BattleMap.Mapping.Assets
         public bool HasMoved { get; set; } = false;
 
         public bool HasCounterAttack { get; set; } = true;
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public void Dispose()
+        {
+        }
     }
 }

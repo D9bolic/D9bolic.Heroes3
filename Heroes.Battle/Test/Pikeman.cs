@@ -1,4 +1,5 @@
 using Heroes.Battle.Units.Army;
+using System.ComponentModel;
 
 namespace Heroes.Battle.Test;
 
@@ -21,4 +22,10 @@ public class Pikeman : IUnit
     public int Defence => 2;
 
     public bool IsRanger => false;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public void Dispose()
+    {
+    }
 }
