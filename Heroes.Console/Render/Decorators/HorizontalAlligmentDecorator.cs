@@ -28,13 +28,8 @@ namespace Heroes.UI.Console.Render.Decorators
             }
 
             var diff = expectedWidth - renderedComponent.Width;
-            var console = new VirtualConsole(expectedWidth, renderedComponent.Height)
-            {
-                HorizontalAlligment = renderedComponent.HorizontalAlligment,
-                VerticalAlligment = renderedComponent.VerticalAlligment,
-                Span = renderedComponent.Span,
-            };
-            switch (renderedComponent.HorizontalAlligment)
+            var console = new VirtualConsole(expectedWidth, renderedComponent.Height, renderedComponent.Style);
+            switch (renderedComponent.Style.HorizontalAlligment)
             {
                 case HorizontalAlligment.Left:
                     {

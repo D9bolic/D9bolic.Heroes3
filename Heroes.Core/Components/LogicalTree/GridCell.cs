@@ -1,29 +1,10 @@
 ﻿namespace Heroes.Core.Components.LogicalTree
 {
-    public interface IGridCell
+    public interface IGridCell 
     {
         IComponent Component { get; }
 
-        CellsSpan Span { get; }
-
-        VerticalAlligment VerticalAlligment { get; }
-
-        HorizontalAlligment HorizontalAlligment { get; }
-
-    }
-
-    public enum VerticalAlligment
-    {
-        Top,
-        Center,
-        Down,
-    }
-
-    public enum HorizontalAlligment
-    {
-        Left,
-        Center,
-        Right,
+        Style Style { get; }
     }
 
 
@@ -34,21 +15,15 @@
 
         }
 
-        public GridCell(IComponent component, HorizontalAlligment horizontalAlligment, VerticalAlligment verticalAlligment, CellsSpan span)
+        public GridCell(IComponent component, Style style)
         {
             Component = component;
-            Span = span;
-            HorizontalAlligment = horizontalAlligment;
-            VerticalAlligment = verticalAlligment;
+            Style = style;
         }
 
         public IComponent Component { get; init; }
 
-        public CellsSpan Span { get; init; } = CellsSpan.None;
-
-        public VerticalAlligment VerticalAlligment { get; init; } = VerticalAlligment.Center;
-
-        public HorizontalAlligment HorizontalAlligment { get; init; } = HorizontalAlligment.Center;
+        public Style Style { get; init; }
 
         private static IGridCell _emptyCell = new GridCell();
 

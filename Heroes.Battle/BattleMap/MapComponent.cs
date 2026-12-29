@@ -11,7 +11,7 @@ namespace Heroes.Battle.BattleMap
 
     public interface IMapComponent : IComponent
     {
-        ICell[,] Map { get; }
+        ICellComponent[,] Map { get; }
 
         int Rows { get; }
 
@@ -46,11 +46,11 @@ namespace Heroes.Battle.BattleMap
         }
         private void Rerender(object? sender, System.ComponentModel.PropertyChangedEventArgs args) => OnPropertyChanged(x => x.Map);
 
-        public ICell[,] Map
+        public ICellComponent[,] Map
         {
             get
             {
-                var map = new ICell[MapConstants.MapCollumns, MapConstants.MapRows];
+                var map = new ICellComponent[MapConstants.MapCollumns, MapConstants.MapRows];
                 for (var x = 0; x < MapConstants.MapCollumns; x++)
                 {
                     for (var y = 0; y < MapConstants.MapRows; y++)

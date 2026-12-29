@@ -32,7 +32,7 @@ namespace Heroes.UI.Console.Render.Infrastructure
                         continue;
                     }
 
-                    if (renderedComponent.Prerender.Span == CellsSpan.None)
+                    if (renderedComponent.Prerender.Style.Span == CellsSpan.None)
                     {
                         renderedGrid[x, y].Decorators = new[]
                         {
@@ -85,7 +85,7 @@ namespace Heroes.UI.Console.Render.Infrastructure
             {
                 for (int y = 0; y < renderedGrid.GetRows(); y++)
                 {
-                    if (renderedGrid[x, y] is null || renderedGrid[x, y].Prerender.Span == CellsSpan.Rows)
+                    if (renderedGrid[x, y] is null || renderedGrid[x, y].Prerender.Style.Span == CellsSpan.Rows)
                     {
                         continue;
                     }
@@ -99,7 +99,7 @@ namespace Heroes.UI.Console.Render.Infrastructure
             {
                 for (int y = 0; y < renderedGrid.GetRows(); y++)
                 {
-                    if (renderedGrid[x, y] is null || renderedGrid[x, y].Prerender.Span != CellsSpan.Rows)
+                    if (renderedGrid[x, y] is null || renderedGrid[x, y].Prerender.Style.Span != CellsSpan.Rows)
                     {
                         continue;
                     }

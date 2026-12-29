@@ -19,13 +19,8 @@ namespace Heroes.UI.Console.Render.Decorators
             }
 
             var diff = _expectedHeight - renderedComponent.Height;
-            var console = new VirtualConsole(renderedComponent.Width, _expectedHeight)
-            {
-                HorizontalAlligment = renderedComponent.HorizontalAlligment,
-                VerticalAlligment = renderedComponent.VerticalAlligment,
-                Span = renderedComponent.Span,
-            };
-            switch (renderedComponent.VerticalAlligment)
+            var console = new VirtualConsole(renderedComponent.Width, _expectedHeight, renderedComponent.Style);
+            switch (renderedComponent.Style.VerticalAlligment)
             {
                 case VerticalAlligment.Top:
                     {

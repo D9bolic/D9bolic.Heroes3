@@ -15,7 +15,7 @@ namespace Heroes.Battle.BattleMap.Mapping.Layers
             this.mapStore = mapStore;
         }
 
-        public void Invoke(ICell[,] Map)
+        public void Invoke(ICellComponent[,] Map)
         {
             foreach(var item in mapStore.Landscape)
             {

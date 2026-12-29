@@ -10,7 +10,7 @@ namespace Heroes.Core
     {
         IConductor? Conductor { get; }
 
-        public IMainMenu MainMenu { get; }
+        public IMenu MainMenu { get; }
     }
 
     public abstract class Window : IWindow
@@ -21,12 +21,15 @@ namespace Heroes.Core
 
         public IConductor? Conductor { get; protected set; }
 
-        public IMainMenu MainMenu { get; protected set; }
+        public IMenu MainMenu { get; protected set; }
 
-        protected Window(IEventBus eventBus, IMainMenu mainMenu)
+        protected Window(IEventBus eventBus)
         {
             _eventBus = eventBus;
-            MainMenu = mainMenu;
+            MainMenu = new Menu(new IMenuItem[]
+            {
+                new ExitMainMenuItem(eventBus)
+            }, RenderDirection.Horizontal);
             _eventBus.Subscribe<ConductorOpenedEvent>(OnConductorOpened);
             _eventBus.Subscribe<ConductorClosedEvent>(OnConductorClosed);
         }
@@ -44,6 +47,7 @@ namespace Heroes.Core
         {
             var previous = conductors.Dequeue();
             previous.ComponentChanged -= OnComponentRendered;
+            previous.Dispose();
         }
     }
 }

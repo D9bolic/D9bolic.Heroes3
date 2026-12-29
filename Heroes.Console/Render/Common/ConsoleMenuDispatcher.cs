@@ -1,18 +1,21 @@
 ﻿using Gaming.Core;
+using Heroes.Core.Components.Menues;
+using System.Collections.Concurrent;
 
 namespace Heroes.UI.Console.Render.Common
 {
 
     public interface IConsoleMenuDispatcher
     {
-        void Register(IEnumerable<ConsoleMenuItem> items);
+        string Register(IMenuItem item);
 
         void Reset();
     }
 
     public class ConsoleMenuDispatcher : IConsoleMenuDispatcher
     {
-        private Dictionary<string, string> _registeredMenuItems = new Dictionary<string, string>();
+        private ConcurrentDictionary<string, string> _registeredMenuItems = new ();
+        private ConcurrentDictionary<string, int> _counters = new ();
         private readonly IEventBus eventBus;
 
         public ConsoleMenuDispatcher(IEventBus eventBus)
@@ -23,7 +26,8 @@ namespace Heroes.UI.Console.Render.Common
 
         public void Reset()
         {
-            _registeredMenuItems = new Dictionary<string, string>();
+            _registeredMenuItems = new ConcurrentDictionary<string, string>();
+            _counters = new ConcurrentDictionary<string, int>();
         }
 
         public void Dispose()
@@ -45,12 +49,15 @@ namespace Heroes.UI.Console.Render.Common
             }, args.Channel);
         }
 
-        public void Register(IEnumerable<ConsoleMenuItem> items)
+        public string Register(IMenuItem item)
         {
-            foreach (var item in items)
-            {
-                _registeredMenuItems.Add(item.Index, item.Id);
-            }
+            var prefix = string.IsNullOrEmpty(item.Prefix) ? string.Empty : item.Prefix;
+            var counter = _counters.GetOrAdd(prefix, str => 0);
+            counter++;
+            _counters[prefix] = counter;
+            var index = $"{prefix}{counter}";
+            _registeredMenuItems.TryAdd(index, item.Id);
+            return index;
         }
     }
 }

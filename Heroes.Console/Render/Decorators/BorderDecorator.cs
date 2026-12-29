@@ -7,12 +7,7 @@
 
         public IRenderedComponent Decorate(IRenderedComponent renderedComponent)
         {
-            var console = new VirtualConsole(renderedComponent.Width + ExtraRows, renderedComponent.Height + 2)
-            {
-                HorizontalAlligment = renderedComponent.HorizontalAlligment,
-                VerticalAlligment = renderedComponent.VerticalAlligment,
-                Span = renderedComponent.Span,
-            };
+            var console = new VirtualConsole(renderedComponent.Width + ExtraRows, renderedComponent.Height + 2, renderedComponent.Style);
 
             CopyTo(renderedComponent, console);
             var left = console.Width - 1;

@@ -1,4 +1,5 @@
 ﻿using Heroes.Battle.BattleMap;
+using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.UI.Console.Render.Assets;
 
@@ -15,16 +16,11 @@ namespace Heroes.UI.Console.Render.Battle.Map
 
         public Type ApplicableType => typeof(IInitiativeTrackerComponent);
 
-        public IRenderedComponent Render(IGridCell component)
+        public IRenderedComponent Render(IComponent component, Style style, IEnumerable<IComponentRender> renders)
         {
-            var tracker = (component.Component as IInitiativeTrackerComponent);
+            var tracker = (component as IInitiativeTrackerComponent);
             var asset = tracker.Order;
-            var console = new VirtualConsole
-            {
-                HorizontalAlligment = component.HorizontalAlligment,
-                VerticalAlligment = component.VerticalAlligment,
-                Span = component.Span,
-            };
+            var console = new VirtualConsole(style);
             var maxCollumn = 0;
             var units = asset.Count();
             var lineLength = 0;

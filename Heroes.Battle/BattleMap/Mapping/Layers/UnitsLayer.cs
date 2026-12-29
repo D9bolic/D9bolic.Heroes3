@@ -17,14 +17,14 @@ namespace Heroes.Battle.BattleMap.Mapping.Layers
             this.initiativeStore = initiativeStore;
         }
 
-        public void Invoke(ICell[,] Map)
+        public void Invoke(ICellComponent[,] Map)
         {
             FillArmy(mapStore.AttackerArmy, Map);
             FillArmy(mapStore.DefenderArmy, Map);
             Next?.Invoke(Map);
         }
 
-        private void FillArmy(IEnumerable<UnitBattleAsset> army, ICell[,] Map)
+        private void FillArmy(IEnumerable<UnitBattleAsset> army, ICellComponent[,] Map)
         {
             var unitMutation = army.Any(x => x == initiativeStore.ActiveUnit)
                 ? Mutations.Ally 

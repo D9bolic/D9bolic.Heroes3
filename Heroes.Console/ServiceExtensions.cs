@@ -13,8 +13,8 @@ namespace Heroes.Core
         {
             services.AddSingleton<IRenderEngine, ConsoleRenderEngine>();
             services.AddSingleton<IAssetStore, AssetStore>();
-            services.AddSingleton<IMapMutator, MutationFactory>();
-            
+            services.AddSingleton<IRenderStore, RenderStore>();
+
             services.Scan(scan => scan
                 .FromAssemblyOf<ConsoleRenderEngine>()
                 .AddClasses(classes => classes
@@ -23,11 +23,9 @@ namespace Heroes.Core
                 .AsImplementedInterfaces()
                 .WithSingletonLifetime()
             );
-            /*
-            services.Decorate<IComponentRender, MarginDecorator>();
-            services.Decorate<IComponentRender, BorderDecorator>();
-            services.Decorate<IComponentRender, MarginDecorator>();
-            */
+
+            services.AddSingleton<IMapMutator, MutationFactory>();
+
             services.AddSingleton<ICellAssetMutator, AllowanceMutator>();
             services.AddSingleton<ICellAssetMutator, AllyMutator>();
             services.AddSingleton<ICellAssetMutator, EnemyMutator>();

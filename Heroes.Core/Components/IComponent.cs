@@ -2,7 +2,7 @@
 
 namespace Heroes.Core.Components
 {
-    public interface IComponent : INotifyPropertyChanged
+    public interface IComponent : INotifyPropertyChanged, IDisposable
     {
 
     }

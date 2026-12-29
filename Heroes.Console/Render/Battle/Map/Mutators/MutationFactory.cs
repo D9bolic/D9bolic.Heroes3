@@ -5,9 +5,9 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
     internal interface IMapMutator
     {
 
-        void RenderBorder(IColorEngine engine, ICell cell, Action render);
+        void RenderBorder(IColorEngine engine, ICellComponent cell, Action render);
 
-        void RenderAsset(IColorEngine engine, ICell cell, Action render);
+        void RenderAsset(IColorEngine engine, ICellComponent cell, Action render);
     }
 
     internal class MutationFactory : IMapMutator
@@ -21,7 +21,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
             this.assetMutators = assetMutators;
         }
 
-        public void RenderAsset(IColorEngine engine, ICell cell, Action render)
+        public void RenderAsset(IColorEngine engine, ICellComponent cell, Action render)
         {
             var applicableMutators = assetMutators.Where(mutator => mutator.IsApplicable(cell));
 
@@ -37,7 +37,7 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
             engine.ForegroundColor = originColor;
         }
 
-        public void RenderBorder(IColorEngine engine, ICell cell, Action render)
+        public void RenderBorder(IColorEngine engine, ICellComponent cell, Action render)
         {
             var applicableMutators = borderMutators.Where(mutator => mutator.IsApplicable(cell));
 

@@ -4,12 +4,12 @@ namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
     internal class SelectionMutator : ICellBorderMutator
     {
-        public bool IsApplicable(ICell cell)
+        public bool IsApplicable(ICellComponent cell)
         {
             return cell.Mutations.Contains(Mutations.Selected);
         }
 
-        public void MutateBorder(IColorEngine engine, ICell cell)
+        public void MutateBorder(IColorEngine engine, ICellComponent cell)
         {
             if (cell.Mutations.Contains(Mutations.Allowed))
             {

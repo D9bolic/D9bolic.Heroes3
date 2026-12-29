@@ -18,7 +18,7 @@ namespace Heroes.Battle.BattleMap.Mapping.Layers
             this.selectionStore = selectionStore;
         }
 
-        public void Invoke(ICell[,] Map)
+        public void Invoke(ICellComponent[,] Map)
         {
             Map[selectionStore.CurrentPoint.X, selectionStore.CurrentPoint.Y].Mutations.Add(Mutations.Selected);
             Next?.Invoke(Map);

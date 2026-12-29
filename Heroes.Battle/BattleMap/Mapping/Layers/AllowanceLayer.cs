@@ -18,7 +18,7 @@ namespace Heroes.Battle.BattleMap.Mapping.Layers
             this.selectionStore = selectionStore;
         }
 
-        public void Invoke(ICell[,] Map)
+        public void Invoke(ICellComponent[,] Map)
         {
             var enemyArmy = mapStore.AttackerArmy.Any(x => x == initiativeStore.ActiveUnit)
                 ? mapStore.DefenderArmy

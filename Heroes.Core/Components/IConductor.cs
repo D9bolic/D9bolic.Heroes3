@@ -3,7 +3,7 @@ using System.ComponentModel;
 
 namespace Heroes.Core.Components
 {
-    public interface IConductor
+    public interface IConductor : IDisposable
     {
         IGrid Components { get; }
 

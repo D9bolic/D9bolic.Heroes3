@@ -6,33 +6,36 @@ using Heroes.Core.Logic;
 
 namespace Heroes.Battle.BattleMap
 {
-    public interface IInfoPanelComponent : IComponent
+    public interface IInfoPanelComponent : IListBoxComponent
     {
-        ISelectedAsset Selection { get; }
     }
 
-    public class InfoPanelComponent : NotifierBase<IInfoPanelComponent>, IInfoPanelComponent, IDisposable
+    public class InfoPanelComponent : ListBoxComponent, IInfoPanelComponent
     {
         private readonly ISelectionStore selectionStore;
 
-        public InfoPanelComponent(ISelectionStore selectionStore, IEventBus eventBus) 
+        public InfoPanelComponent(ISelectionStore selectionStore, IEventBus eventBus)
+            : base(Core.Components.Menues.RenderDirection.Vertical, new List<IListBoxItem>())
         {
             this.selectionStore = selectionStore;
             selectionStore.PropertyChanged += Rerender;
         }
 
-        public void Dispose()
+        public override void Dispose()
         {
             selectionStore.PropertyChanged -= Rerender;
+            base.Dispose();
         }
 
-        private void Rerender(object? sender, System.ComponentModel.PropertyChangedEventArgs args) => OnPropertyChanged(x => x.Selection);
-
-        public ISelectedAsset Selection => selectionStore.SelectedAsset ?? new EmptyAsset();
-
-        private class EmptyAsset : ISelectedAsset
+        private void Rerender(object? sender, System.ComponentModel.PropertyChangedEventArgs args)
         {
-            public IEnumerable<(string Title, string Text)> Payload => new List<(string Title, string Text)>();
+            foreach (var item in Items)
+            {
+                item.Dispose();
+            }
+
+            Items = selectionStore.SelectedAsset.Payload?.Select(x => new ListBoxItem(x.Title, x.Text))?.ToArray() ?? new IListBoxItem[0];
+            OnPropertyChanged(x => x.Items);
         }
     }
 }

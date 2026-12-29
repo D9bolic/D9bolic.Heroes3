@@ -6,6 +6,6 @@ namespace Heroes.Battle.BattleMap.Mapping.Layers
     {
         IMapLayer? Next { get; set; }
 
-        void Invoke(ICell[,] Map);
+        void Invoke(ICellComponent[,] Map);
     }
 } 

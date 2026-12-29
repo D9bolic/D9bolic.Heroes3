@@ -35,7 +35,7 @@ namespace Heroes.Battle
                 .FromAssemblyOf<InitiativeStore>()
                 .AddClasses(classes => classes.AssignableTo<IComponent>(), publicOnly: false)
                 .AsSelfWithInterfaces()
-                .WithSingletonLifetime()
+                .WithTransientLifetime()
             );
 
             services.Scan(scan => scan

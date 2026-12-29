@@ -26,24 +26,18 @@ namespace Heroes.Battle.BattleMap
                 new SurenderMenuItem(eventBus),
             });
 
-            var infoPanelCell = new GridCell(infoPanel, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None);
-            var mapCell = new GridCell(map, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None);
-            var menuCell = new GridCell(menu, HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None);
-            var trackerCell = new GridCell(tracker, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.Rows);
+            var infoPanelCell = new GridCell(infoPanel, new Style(HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None));
+            var mapCell = new GridCell(map, new Style(HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None));
+            var menuCell = new GridCell(menu, new Style(HorizontalAlligment.Center, VerticalAlligment.Top, CellsSpan.None));
+            var trackerCell = new GridCell(tracker, new Style(HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.Rows));
             Components = new Grid(new IGridCell?[,]
             {
                 {   infoPanelCell, mapCell, menuCell, },
                 {   trackerCell, null, null, }
             });
-
-            infoPanelCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(infoPanelCell);
-            mapCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(mapCell);
-            menuCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(menuCell);
-            trackerCell.Component.PropertyChanged += (sender, args) => OnComponentChanged(trackerCell);
+            Init();
         }
 
         public string InputChannel => MapConstants.InputChannel;
-
-        public IGrid Components { get; }
     }
 }

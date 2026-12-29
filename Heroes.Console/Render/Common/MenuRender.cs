@@ -1,52 +1,40 @@
-﻿using Heroes.Core.Components.LogicalTree;
+﻿using Heroes.Core.Components;
+using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
 
 namespace Heroes.UI.Console.Render.Common
 {
     internal class MenuRender : IComponentRender
     {
-        private readonly IConsoleMenuDispatcher menuDispatcher;
+        private readonly IRenderStore renderStore;
 
-        public MenuRender(IConsoleMenuDispatcher menuDispatcher)
+        public MenuRender(IRenderStore renderStore)
         {
-            this.menuDispatcher = menuDispatcher;
+            this.renderStore = renderStore;
         }
 
         public Type ApplicableType => typeof(IMenu);
 
-        public IRenderedComponent Render(IGridCell component)
+        public IRenderedComponent Render(IComponent component, Style style, IEnumerable<IComponentRender> renders)
         {
-            var options = (component.Component as IMenu).Options;
-            var console = new VirtualConsole
-            {
-                HorizontalAlligment = component.HorizontalAlligment,
-                VerticalAlligment = component.VerticalAlligment,
-                Span = component.Span,
-            };
-            var currentCol = 0;
-            var items = options.Select((x, index) => new
-            {
-                MenuItem = x,
-                ConsoleItem = new ConsoleMenuItem(index.ToString(), x.Id),
-            });
-            var lines = items.Count();
-            var maxCollumn = 0;
-            for (int i = 0; i < lines; i++)
-            {
-                var item = items.ElementAt(i);
+            var menu = component as IMenu;
+            var options = menu!.Options;
+            var console = new VirtualConsole(style);
 
-                var originBackground = RgbColor.Black;
-                var originColor = RgbColor.Gray;
-                console.BackgroundColor = originBackground;
-                console.ForegroundColor = originColor;
-                var text = $"{item.ConsoleItem.Index}) {item.MenuItem.Caption}";
-                console.Write(text);
-                var currentRow = console.CursorTop;
-                console.SetCursorPosition(currentCol, currentRow + 1);
-                maxCollumn = Math.Max(maxCollumn, text.Length);
+            foreach(var item in options)
+            {
+                var render = renderStore.GetRender(item, renders);
+                var renderedItem = render.Render(item, style, renders);
+                if (menu.Direction == RenderDirection.Horizontal)
+                {
+                    console.CopyFrom(console.Width, 0, renderedItem);
+                }
+                else
+                {
+                    console.CopyFrom(0, console.Height, renderedItem);
+                }
             }
 
-            menuDispatcher.Register(items.Select(x => x.ConsoleItem).ToArray());
             return console;
         }
     }

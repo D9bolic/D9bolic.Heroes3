@@ -18,7 +18,7 @@ namespace Heroes.UI.Console
         private readonly Debouncer debouncer = new Debouncer();
         protected ConcurrentDictionary<IGridCell, Debouncer> _debouncers = new();
 
-        public ConsoleWindow(IEventBus eventBus, IMainMenu mainMenu, IRenderEngine renderFactory, IConsoleMenuDispatcher menuDispatcher) : base(eventBus, mainMenu)
+        public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory, IConsoleMenuDispatcher menuDispatcher) : base(eventBus)
         {
             engine = renderFactory;
             this.menuDispatcher = menuDispatcher;
@@ -35,7 +35,7 @@ namespace Heroes.UI.Console
             var componentsTree = args.Conductor.Components;
 
             var grid = new Grid(new IGridCell?[componentsTree.Rows + 1, componentsTree.Columns]);
-            grid[0, 0] = new GridCell(MainMenu, HorizontalAlligment.Left, VerticalAlligment.Center, CellsSpan.Rows);
+            grid[0, 0] = new GridCell(MainMenu, new Style(HorizontalAlligment.Left, VerticalAlligment.Center, CellsSpan.Rows));
             for (int y = 0; y < componentsTree.Rows; y++)
             {
                 for (int x = 0; x < componentsTree.Columns; x++)

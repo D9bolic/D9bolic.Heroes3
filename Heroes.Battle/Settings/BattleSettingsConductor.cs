@@ -54,7 +54,7 @@ namespace Heroes.Battle.Menues
 
             Components = new Grid(new IGridCell?[,]
             {
-                {  new GridCell(menu, HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None) }
+                {  new GridCell(menu, new Style(HorizontalAlligment.Center, VerticalAlligment.Center, CellsSpan.None)) }
             });
 
             eventBus.Subscribe<ConfirmationEvent>(OnConfirmation, "Battle.Map.Settings");

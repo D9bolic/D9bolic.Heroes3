@@ -1,10 +1,28 @@
-﻿using Heroes.Core.Components.LogicalTree;
+﻿using Heroes.Core.Components;
+using Heroes.Core.Components.LogicalTree;
 using Heroes.UI.Console.Render.Infrastructure;
 using System.Collections.Concurrent;
 using System.Text;
 
 namespace Heroes.UI.Console.Render
 {
+    internal interface IRenderStore
+    {
+        IComponentRender GetRender(IComponent component, IEnumerable<IComponentRender> renders);
+    }
+
+    internal class RenderStore : IRenderStore
+    {
+        private readonly ConcurrentDictionary<Type, IComponentRender> RendersCache = new();
+
+        public IComponentRender GetRender(IComponent component, IEnumerable<IComponentRender> renders)
+        {
+            return RendersCache.GetOrAdd(component.GetType(), type => renders
+                            .First(x => x.ApplicableType.IsAssignableFrom(type)));
+        }
+
+    }
+
     internal interface IRenderEngine
     {
         void RenderComponent(IGridCell component, IGrid grid);
@@ -16,9 +34,9 @@ namespace Heroes.UI.Console.Render
     {
         private readonly IEnumerable<IComponentRender> _renders;
 
-        private readonly ConcurrentDictionary<Type, IComponentRender> RendersCache = new();
+        private readonly IRenderStore renderStore;
 
-        private readonly ConcurrentDictionary<Type, RenderResult> LastRender = new();
+        private readonly ConcurrentDictionary<IComponent, RenderResult> LastRender = new();
 
         private SemaphoreSlim consoleLock = new SemaphoreSlim(1, 1);
 
@@ -27,24 +45,25 @@ namespace Heroes.UI.Console.Render
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
 
-        public ConsoleRenderEngine(IEnumerable<IComponentRender> renders)
+        public ConsoleRenderEngine(IEnumerable<IComponentRender> renders, IRenderStore renderStore)
         {
             _renders = renders;
+            this.renderStore = renderStore;
         }
 
-        public void RenderComponent(IGridCell component, IGrid grid)
+        public void RenderComponent(IGridCell cell, IGrid grid)
         {
             readerWriterLockSlim.EnterUpgradeableReadLock();
             try
             {
-                var type = component.Component.GetType();
-                if (!LastRender.TryGetValue(type, out var _lastRender))
+                var type = cell.Component.GetType();
+                if (!LastRender.TryGetValue(cell.Component, out var _lastRender))
                 {
                     Render(grid);
                     return;
                 }
 
-                var prerender = RendersCache[type].Render(component);
+                var prerender = renderStore.GetRender(cell.Component, _renders).Render(cell.Component, cell.Style, _renders);
                 if (_lastRender.Prerender.Width < prerender.Width || _lastRender.Prerender.Height < prerender.Height)
                 {
                     Render(grid);
@@ -97,17 +116,16 @@ namespace Heroes.UI.Console.Render
                         {
                             continue;
                         }
-                        var componentRender = RendersCache.GetOrAdd(cell.Component.GetType(), type => _renders
-                            .First(x => x.ApplicableType.IsAssignableFrom(type)));
+                        var componentRender = renderStore.GetRender(cell.Component, _renders);
 
 
-                        var prerender = componentRender.Render(cell);
+                        var prerender = componentRender.Render(cell.Component, cell.Style, _renders);
                         renderedGrid[x, y] = new RenderResult
                         {
                             Component = cell.Component!,
                             Prerender = prerender,
                         };
-                        LastRender.TryAdd(cell.Component.GetType(), renderedGrid[x, y]);
+                        LastRender.TryAdd(cell.Component, renderedGrid[x, y]);
                     }
                 }
 

@@ -32,6 +32,8 @@ namespace Heroes.Core.Components.Menues
 
         public abstract string Channel { get; }
 
+        public virtual string Prefix => string.Empty;
+
         protected abstract void Execute();
     }
 }

@@ -10,9 +10,7 @@ public interface IRenderedComponent
 
     public IRenderCell this[int col, int row] { get; }
 
-    VerticalAlligment VerticalAlligment { get; }
+    public Style Style { get; }
 
-    HorizontalAlligment HorizontalAlligment { get; }
-
-    public CellsSpan Span { get; }
+    void CopyFrom(int left, int top, IRenderedComponent from);
 }
