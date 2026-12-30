@@ -1,16 +1,12 @@
 ﻿using Gaming.Core;
 using Heroes.Battle.BattleMap.Events;
 using Heroes.Battle.BattleMap.Logic.Stores;
+using Heroes.Battle.BattleMap.Mapping.Assets;
 using Heroes.Battle.BattleMap.Utils;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    internal interface IMovementEngine : IEngine
-    {
-
-    }
-
-    internal class MovementEngine : IMovementEngine
+    internal class MovementEngine : IEngine
     {
         private readonly IEventBus _eventBus;
         private readonly ISelectionStore selectionStore;
@@ -33,6 +29,8 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             this.initiativeStore = initiativeStore;
         }
 
+        public string Name => "Movement control";
+
         public void Dispose()
         {
             _eventBus.UnSubscribe<ConfirmationEvent>(OnConfirmation, MapConstants.InputChannel);
@@ -46,7 +44,12 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
                 return;
             }
 
-            if (battleStore.AttackerArmy.Union(battleStore.DefenderArmy).Any(x => x.Coordinate == currentCell))
+            var mapAssets = battleStore
+                .AttackerArmy
+                .OfType<IMapAsset>()
+                .Union(battleStore.DefenderArmy)
+                .Union(mapStore.Landscape);
+            if (mapAssets.Any(x => x.Coordinate == currentCell))
             {
                 return;
             }

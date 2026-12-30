@@ -2,7 +2,6 @@
 using Heroes.Core.Components.List;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
-using System.Xml.Linq;
 
 namespace Heroes.UI.Console.Render.Common
 {
@@ -29,6 +28,7 @@ namespace Heroes.UI.Console.Render.Common
                 if (listBox.Direction == RenderDirection.Horizontal)
                 {
                     console.CopyFrom(console.Width, 0, renderedItem);
+                    console.Write(" ");
                 }
                 else
                 {

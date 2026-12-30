@@ -1,8 +1,6 @@
 ﻿using Heroes.Battle.BattleMap;
 using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
-using Heroes.UI.Console.Render.Assets;
-using Heroes.UI.Console.Render.Battle.Map.Mutators;
 
 namespace Heroes.UI.Console.Render.Battle.Map
 {

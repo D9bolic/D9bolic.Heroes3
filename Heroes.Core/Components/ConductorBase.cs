@@ -1,8 +1,5 @@
-﻿using Gaming.Core;
-using Heroes.Core.Components;
+﻿using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
-using Heroes.Core.Events;
-using Heroes.Core.Logic;
 using Heroes.Core.Utils;
 using System.Collections.Concurrent;
 using System.ComponentModel;
@@ -40,7 +37,7 @@ namespace Heroes.Battle.BattleMap
             debouncer.Debounce(() => ComponentChanged?.Invoke(component), 50);
         }
 
-        public void Dispose()
+        public virtual void Dispose()
         {
             for (int x = 0; x < Components.Columns; x++)
             {

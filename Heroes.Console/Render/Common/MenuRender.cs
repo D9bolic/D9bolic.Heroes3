@@ -28,6 +28,7 @@ namespace Heroes.UI.Console.Render.Common
                 if (menu.Direction == RenderDirection.Horizontal)
                 {
                     console.CopyFrom(console.Width, 0, renderedItem);
+                    console.Write(" ");
                 }
                 else
                 {

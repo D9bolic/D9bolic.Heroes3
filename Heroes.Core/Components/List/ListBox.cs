@@ -1,5 +1,4 @@
-﻿using Heroes.Core.Components;
-using Heroes.Core.Components.Menues;
+﻿using Heroes.Core.Components.Menues;
 using Heroes.Core.Logic;
 using System.ComponentModel;
 
@@ -64,30 +63,6 @@ namespace Heroes.Core.Components.List
 
                 OnPropertyChanged(x => x.Items);
             }
-        }
-    }
-
-    public interface IListBoxItem : IComponent
-    {
-        string Caption { get; set; }
-
-        string Text { get; set; }
-    }
-
-    public class ListBoxItem : NotifierBase<IListBoxItem>, IListBoxItem
-    {
-
-        public ListBoxItem(string caption, string text)
-        {
-            Caption = caption;
-            Text = text;
-        }
-        public string Caption { get; set; }
-
-        public string Text { get; set; }
-
-        public void Dispose()
-        {
         }
     }
 }

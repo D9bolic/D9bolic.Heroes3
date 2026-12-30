@@ -5,16 +5,13 @@ using Heroes.Battle.BattleMap.Mapping.Assets;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    public interface IInitiativeEngine : IEngine
-    {
-
-    }
-
-    public class InitiativeEngine : IInitiativeEngine, IDisposable
+    public class InitiativeEngine : IEngine, IDisposable
     {
         private readonly IEventBus _eventBus;
         private readonly IInitiativeStore initiativeStore;
         private readonly IBattleStore battleStore;
+
+        public string Name => "Initiative control";
 
         public InitiativeEngine(IEventBus eventBus, IInitiativeStore initiativeStore, IBattleStore battleStore)
         {

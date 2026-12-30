@@ -2,41 +2,41 @@
 
 namespace Heroes.UI.Console.Render.Battle.Map.Mutators
 {
-    internal interface IMapMutator
+    internal interface IMapCellMutator
     {
-        IRenderCell RenderBorder(IRenderCell engine, ICellComponent cell);
+        void MutateAsset(IRenderedComponent engine, ICellComponent cell);
 
-        void RenderAsset(IColorEngine engine, ICellComponent cell, Action render);
+        IRenderCell MutateBorder(IRenderCell engine, ICellComponent cell);
     }
 
-    internal class MutationFactory : IMapMutator
+    internal class MapCellMutator : IMapCellMutator
     {
         private readonly IEnumerable<ICellBorderMutator> borderMutators;
         private readonly IEnumerable<ICellAssetMutator> assetMutators;
 
-        public MutationFactory(IEnumerable<ICellBorderMutator> borderMutators, IEnumerable<ICellAssetMutator> assetMutators)
+        public MapCellMutator(IEnumerable<ICellBorderMutator> borderMutators, IEnumerable<ICellAssetMutator> assetMutators)
         {
             this.borderMutators = borderMutators;
             this.assetMutators = assetMutators;
         }
 
-        public void RenderAsset(IColorEngine engine, ICellComponent cell, Action render)
+        public void MutateAsset(IRenderedComponent engine, ICellComponent cell)
         {
             var applicableMutators = assetMutators.Where(mutator => mutator.IsApplicable(cell));
 
-            var originBackground = engine.BackgroundColor;
-            var originColor = engine.ForegroundColor;
-            foreach(var mutator in applicableMutators)
+            for (int x = 0; x < engine.Width; x++)
             {
-                mutator.MutateAsset(engine, cell);
+                for (int y = 0; y < engine.Height; y++)
+                {
+                    foreach (var mutator in applicableMutators)
+                    {
+                        mutator.MutateAsset(engine[x, y], cell);
+                    }
+                }
             }
-
-            render();
-            engine.BackgroundColor = originBackground;
-            engine.ForegroundColor = originColor;
         }
 
-        public IRenderCell RenderBorder(IRenderCell engine, ICellComponent cell)
+        public IRenderCell MutateBorder(IRenderCell engine, ICellComponent cell)
         {
             var applicableMutators = borderMutators.Where(mutator => mutator.IsApplicable(cell));
 

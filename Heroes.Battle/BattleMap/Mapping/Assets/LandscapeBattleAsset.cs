@@ -1,4 +1,5 @@
-﻿using Heroes.Battle.BattleMap.Mapping.Models;
+﻿using Heroes.Battle.BattleMap.Logic.Engines.SelectionAssets;
+using Heroes.Battle.BattleMap.Mapping.Models;
 using System.ComponentModel;
 using System.Drawing;
 
@@ -18,5 +19,7 @@ namespace Heroes.Battle.BattleMap.Mapping.Assets
         {
             landscape.Dispose();
         }
+
+        public ISelectedAsset ToSelectedAsset() => new LanscapeSelectionAsset(this);
     }
 }

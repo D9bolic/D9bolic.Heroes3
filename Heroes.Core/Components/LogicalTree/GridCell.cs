@@ -10,7 +10,7 @@
 
     public class GridCell : IGridCell
     {
-        public GridCell()
+        private GridCell()
         {
 
         }

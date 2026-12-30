@@ -1,6 +1,5 @@
 ﻿using Heroes.Battle.BattleMap.Mapping.Assets;
 using Heroes.Core.Logic;
-using System.ComponentModel;
 
 namespace Heroes.Battle.BattleMap.Mapping.Models
 {

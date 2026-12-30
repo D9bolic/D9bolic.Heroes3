@@ -33,7 +33,7 @@ namespace Heroes.UI.Console.Render.Battle.Map
                 console.BackgroundColor = originBackground;
                 console.ForegroundColor = originColor;
                 var element = asset.ElementAt(i);
-                var name = $"{element.Unit.Name}({assetStore.ResolveAsset(element.Unit)})";
+                var name = $"{element.Unit.Name}({assetStore.ResolveAsset(element.Unit).Character})";
                 lineLength += name.Length;
 
                 if (tracker.ActiveUnit is not null )

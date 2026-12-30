@@ -24,7 +24,7 @@ namespace Heroes.Core
                 .WithSingletonLifetime()
             );
 
-            services.AddSingleton<IMapMutator, MutationFactory>();
+            services.AddSingleton<IMapCellMutator, MapCellMutator>();
 
             services.AddSingleton<ICellAssetMutator, AllowanceMutator>();
             services.AddSingleton<ICellAssetMutator, AllyMutator>();

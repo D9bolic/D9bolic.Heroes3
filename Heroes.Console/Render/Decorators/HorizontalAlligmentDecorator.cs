@@ -1,6 +1,4 @@
-﻿using Heroes.Core.Components.LogicalTree;
-
-namespace Heroes.UI.Console.Render.Decorators
+﻿namespace Heroes.UI.Console.Render.Decorators
 {
     public enum AlligmentDemension
     {

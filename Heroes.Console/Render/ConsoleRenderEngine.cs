@@ -44,7 +44,6 @@ namespace Heroes.UI.Console.Render
 
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
-
         public ConsoleRenderEngine(IEnumerable<IComponentRender> renders, IRenderStore renderStore)
         {
             _renders = renders;

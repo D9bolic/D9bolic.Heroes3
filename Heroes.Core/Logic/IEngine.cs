@@ -2,6 +2,6 @@
 {
     public interface IEngine
     {
-
+        string Name { get; }
     }
 }

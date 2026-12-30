@@ -9,6 +9,12 @@ namespace Heroes.Core.Events
     }
 
     [EventChannelAttribute("Render")]
+    public class ConductorSubstitutionEvent
+    {
+        public IConductor Conductor { get; init; }
+    }
+
+    [EventChannelAttribute("Render")]
     public class ConductorClosedEvent
     {
     }

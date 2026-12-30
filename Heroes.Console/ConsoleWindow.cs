@@ -1,27 +1,25 @@
 ﻿using Gaming.Core;
 using Heroes.Core;
+using Heroes.Core.Components;
 using Heroes.Core.Components.LogicalTree;
-using Heroes.Core.Components.Menues;
 using Heroes.Core.Events;
 using Heroes.Core.Utils;
 using Heroes.UI.Console.Render;
-using Heroes.UI.Console.Render.Common;
 using System.Collections.Concurrent;
-using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace Heroes.UI.Console
 {
     internal class ConsoleWindow : Window
     {
         private readonly IRenderEngine engine;
-        private readonly IConsoleMenuDispatcher menuDispatcher;
         private readonly Debouncer debouncer = new Debouncer();
         protected ConcurrentDictionary<IGridCell, Debouncer> _debouncers = new();
 
-        public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory, IConsoleMenuDispatcher menuDispatcher) : base(eventBus)
+        public ConsoleWindow(IEventBus eventBus, IRenderEngine renderFactory, Func<EnginesConductor> enginesConductorProvider)
+            : base(eventBus, enginesConductorProvider)
         {
             engine = renderFactory;
-            this.menuDispatcher = menuDispatcher;
         }
 
         protected override void OnComponentRendered(IGridCell args)
@@ -32,7 +30,24 @@ namespace Heroes.UI.Console
 
         protected override void OnConductorOpened(ConductorOpenedEvent args)
         {
-            var componentsTree = args.Conductor.Components;
+            base.OnConductorOpened(args);
+            CamputeConductor(Conductor);
+        }
+
+        protected override void OnConductorClosed(ConductorClosedEvent args)
+        {
+            base.OnConductorClosed(args);
+            CamputeConductor(Conductor);
+        }
+
+        private void CamputeConductor(IConductor? conductor)
+        {
+            if (conductor is null)
+            {
+                return;
+            }
+
+            var componentsTree = conductor.Components;
 
             var grid = new Grid(new IGridCell?[componentsTree.Rows + 1, componentsTree.Columns]);
             grid[0, 0] = new GridCell(MainMenu, new Style(HorizontalAlligment.Left, VerticalAlligment.Center, CellsSpan.Rows));
@@ -44,14 +59,6 @@ namespace Heroes.UI.Console
                 }
             }
             _components = grid;
-
-            base.OnConductorOpened(args);
-            Draw();
-        }
-
-        protected override void OnConductorClosed(ConductorClosedEvent args)
-        {
-            base.OnConductorClosed(args);
             Draw();
         }
 
@@ -66,20 +73,8 @@ namespace Heroes.UI.Console
                     return;
                 }
 
-                menuDispatcher.Reset();
                 engine.Render(_components);
             }, 100);
-        }
-
-        public override bool Equals(object? obj)
-        {
-            return obj is ConsoleWindow window &&
-                   EqualityComparer<IConsoleMenuDispatcher>.Default.Equals(menuDispatcher, window.menuDispatcher);
-        }
-
-        public override int GetHashCode()
-        {
-            return HashCode.Combine(menuDispatcher);
         }
     }
 }

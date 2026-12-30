@@ -22,11 +22,14 @@ namespace Heroes.UI.Console.Render.Common
             var console = new VirtualConsole(style);
             if (asset is not null)
             {
-                console.Write(assetStore.ResolveAsset(asset!));
+                var consoleAsset = assetStore.ResolveAsset(asset!);
+                console.ForegroundColor = consoleAsset.ForegroundColor ?? console.ForegroundColor;
+                console.BackgroundColor = consoleAsset.BackgroundColor ?? console.BackgroundColor;
+                console.Write(consoleAsset.Character);
             }
             else
             {
-                console.Write($" ");
+                console.Write(" ");
             }
 
             return console;

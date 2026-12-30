@@ -5,12 +5,7 @@ using Heroes.Battle.BattleMap.Utils;
 
 namespace Heroes.Battle.BattleMap.Logic.Engines
 {
-    internal interface IAttackEngine : IEngine
-    {
-
-    }
-
-    internal class AttackEngine : IAttackEngine
+    internal class AttackEngine : IEngine
     {
         private readonly IEventBus _eventBus;
         private readonly ISelectionStore selectionStore;
@@ -32,6 +27,8 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             this.initiativeStore = initiativeStore;
             _eventBus.Subscribe<ConfirmationEvent>(OnConfirmation, MapConstants.InputChannel);
         }
+
+        public string Name => "Unit attack";
 
         public void Dispose()
         {

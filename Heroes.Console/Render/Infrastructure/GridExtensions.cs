@@ -1,5 +1,4 @@
-﻿using Heroes.Core.Components.LogicalTree;
-using Heroes.UI.Console.Render.Decorators;
+﻿using Heroes.UI.Console.Render.Decorators;
 
 namespace Heroes.UI.Console.Render.Infrastructure
 {

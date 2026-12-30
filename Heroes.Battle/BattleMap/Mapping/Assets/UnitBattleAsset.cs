@@ -1,4 +1,5 @@
-﻿using Heroes.Battle.Units.Army;
+﻿using Heroes.Battle.BattleMap.Logic.Engines.SelectionAssets;
+using Heroes.Battle.Units.Army;
 using Heroes.Core.Units;
 using System.ComponentModel;
 using System.Drawing;
@@ -26,5 +27,7 @@ namespace Heroes.Battle.BattleMap.Mapping.Assets
         public void Dispose()
         {
         }
+
+        public ISelectedAsset ToSelectedAsset() => new UnitSelectionAsset(this);
     }
 }

@@ -16,6 +16,7 @@ namespace Heroes.Battle
             services.AddSingleton<IBattleStore, BattleStore>();
             services.AddSingleton<ISelectionStore, SelectionStore>();
             services.AddSingleton<IMapStore, MapStore>();
+            services.AddSingleton<ILandscapesStore, LandscapesStore>();
             services.AddSingleton<IBattleSettings, BattleSettings>();
 
             services.Scan(scan => scan

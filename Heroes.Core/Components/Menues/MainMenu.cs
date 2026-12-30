@@ -1,5 +1,5 @@
 ﻿using Gaming.Core;
-using Heroes.Core.Logic;
+using Heroes.Core.Events;
 
 namespace Heroes.Core.Components.Menues
 {
@@ -20,6 +20,32 @@ namespace Heroes.Core.Components.Menues
         protected override void Execute()
         {
             Environment.Exit(0);
+        }
+    }
+
+    public class EnginesMenuItem : MenuItemBase
+    {
+        private readonly Func<EnginesConductor> provider;
+
+        public EnginesMenuItem(IEventBus eventBus, Func<EnginesConductor> provider) : base(eventBus)
+        {
+            this.provider = provider;
+        }
+
+        public override string Id => "Menu.Main.Engines";
+
+        public override string Caption => "Show Engines";
+
+        public override string Channel => "Menu.Main";
+
+        public override string Prefix => "F";
+
+        protected override void Execute()
+        {
+            EventBus.Publish(new ConductorOpenedEvent
+            {
+                Conductor = provider(),
+            });
         }
     }
 }

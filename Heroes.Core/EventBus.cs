@@ -27,7 +27,7 @@ namespace Gaming.Core
             var subscription = new Subscription($"{(string.IsNullOrEmpty(prefix) ? string.Empty : $"{prefix}:")}{channel}", type);
             if (_handlers.TryGetValue(subscription, out var handlers))
             {
-                foreach (var handler in handlers)
+                foreach (var handler in handlers.ToArray())
                 {
                     try
                     {

@@ -1,5 +1,4 @@
 ﻿using Heroes.Core.Components.LogicalTree;
-using System.ComponentModel;
 
 namespace Heroes.Core.Components
 {

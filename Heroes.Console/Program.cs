@@ -58,7 +58,7 @@ while (true)
             break;
         case ConsoleKey.Escape:
             eventBus.Publish(new CancelEvent(), window.Conductor?.InputChannel ?? string.Empty);
-            return;
+            break;
         case ConsoleKey.F1:
         case ConsoleKey.F2:
         case ConsoleKey.F3:
@@ -69,7 +69,7 @@ while (true)
                 Index = keyInfo.Key.ToString(),
                 Channel = "Menu.Main",
             });
-            return;
+            break;
         default:
             if (char.IsDigit(keyInfo.KeyChar))
             {

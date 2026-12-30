@@ -33,6 +33,8 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
             this.initiativeStore = initiativeStore;
         }
 
+        public string Name => "Selection control";
+
         public void Dispose()
         {
             _eventBus.UnSubscribe<UnitActivatedEvent>(OnUnitActivated);
@@ -64,10 +66,14 @@ namespace Heroes.Battle.BattleMap.Logic.Engines
                 return;
             }
 
-            var selection = battleStore.AttackerArmy.Union(battleStore.DefenderArmy).FirstOrDefault(x => x.Coordinate == memo);
+            var selection = battleStore
+                .AttackerArmy.OfType<IMapAsset>()
+                .Union(battleStore.DefenderArmy)
+                .Union(mapStore.Landscape)
+                .FirstOrDefault(x => x.Coordinate == memo);
             if (selection is not null)
             {
-                selectionStore.SelectedAsset = new UnitSelectionAsset(selection);
+                selectionStore.SelectedAsset = selection.ToSelectedAsset();
             }
             else
             {
