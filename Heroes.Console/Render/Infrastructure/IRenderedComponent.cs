@@ -11,4 +11,8 @@ public interface IRenderedComponent
     public IRenderCell this[int col, int row] { get; }
 
     public Style Style { get; }
+
+    public List<IRenderedComponent> Children { get; }
+
+    public void Render(int x, int y);
 }

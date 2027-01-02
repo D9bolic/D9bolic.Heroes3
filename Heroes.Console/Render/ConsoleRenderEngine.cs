@@ -6,22 +6,6 @@ using System.Text;
 
 namespace Heroes.UI.Console.Render
 {
-    internal interface IRenderStore
-    {
-        IComponentRender GetRender(IComponent component, IEnumerable<IComponentRender> renders);
-    }
-
-    internal class RenderStore : IRenderStore
-    {
-        private readonly ConcurrentDictionary<Type, IComponentRender> RendersCache = new();
-
-        public IComponentRender GetRender(IComponent component, IEnumerable<IComponentRender> renders)
-        {
-            return RendersCache.GetOrAdd(component.GetType(), type => renders
-                            .First(x => x.ApplicableType.IsAssignableFrom(type)));
-        }
-
-    }
 
     internal interface IRenderEngine
     {

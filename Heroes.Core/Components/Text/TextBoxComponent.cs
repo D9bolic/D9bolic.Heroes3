@@ -38,7 +38,7 @@ namespace Heroes.Core.Components.Text
         public string Text
         {
             get => _text ?? string.Empty;
-            protected set
+            set
             {
                 _text = value;
 

@@ -1,6 +1,8 @@
-﻿namespace Heroes.Core.Components.LogicalTree
+﻿using Heroes.Core.Logic;
+
+namespace Heroes.Core.Components.LogicalTree
 {
-    public interface IGrid
+    public interface IGrid : IComponent
     {
         public int Rows { get; }
 
@@ -9,7 +11,7 @@
         public IGridCell? this[int col, int row] { get; }
     }
 
-    public class Grid : IGrid
+    public class Grid : NotifierBase<IGrid>, IGrid
     {
         private readonly IGridCell?[,] _cells;
 

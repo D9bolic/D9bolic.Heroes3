@@ -7,11 +7,11 @@ namespace Heroes.UI.Console.Render.Common
     internal class ListBoxItemRender : IComponentRender
     {
 
-        public Type ApplicableType => typeof(IListBoxItem);
+        public Type ApplicableType => typeof(IListBoxItemComponent);
 
         public IRenderedComponent Render(IComponent component, Style style, IEnumerable<IComponentRender> renders)
         {
-            var element = (component as IListBoxItem);
+            var element = (component as IListBoxItemComponent);
             var console = new VirtualConsole(style);
 
             if (!string.IsNullOrEmpty(element.Caption))

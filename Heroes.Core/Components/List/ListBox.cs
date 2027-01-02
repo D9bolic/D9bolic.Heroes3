@@ -9,17 +9,17 @@ namespace Heroes.Core.Components.List
 
         RenderDirection Direction { get; }
 
-        public IEnumerable<IListBoxItem> Items { get; }
+        public IEnumerable<IListBoxItemComponent> Items { get; }
     }
 
     public class ListBoxComponent : NotifierBase<IListBoxComponent>, IListBoxComponent
     {
-        private IEnumerable<IListBoxItem> _items;
+        private IEnumerable<IListBoxItemComponent> _items;
         private readonly Action<PropertyChangedEventHandler>? _unsubscribe;
-        private readonly Func<IEnumerable<IListBoxItem>> itemsProvider;
+        private readonly Func<IEnumerable<IListBoxItemComponent>> itemsProvider;
 
         public ListBoxComponent(RenderDirection direction,
-            IEnumerable<IListBoxItem> items)
+            IEnumerable<IListBoxItemComponent> items)
         {
             Direction = direction;
             _items = items;
@@ -28,7 +28,7 @@ namespace Heroes.Core.Components.List
         public ListBoxComponent(RenderDirection direction,
             Action<PropertyChangedEventHandler> subscribe,
             Action<PropertyChangedEventHandler> unsubscribe,
-            Func<IEnumerable<IListBoxItem>> itemsProvider)
+            Func<IEnumerable<IListBoxItemComponent>> itemsProvider)
         {
             Direction = direction;
             this.itemsProvider = itemsProvider;
@@ -49,12 +49,12 @@ namespace Heroes.Core.Components.List
 
         public RenderDirection Direction { get; }
 
-        public IEnumerable<IListBoxItem> Items
+        public IEnumerable<IListBoxItemComponent> Items
         {
-            get => _items ?? Array.Empty<IListBoxItem>();
+            get => _items ?? Array.Empty<IListBoxItemComponent>();
             protected set
             {
-                foreach (var item in _items ?? Array.Empty<IListBoxItem>())
+                foreach (var item in _items ?? Array.Empty<IListBoxItemComponent>())
                 {
                     item.Dispose();
                 }

@@ -2,6 +2,7 @@
 using Heroes.Core.Components.List;
 using Heroes.Core.Components.LogicalTree;
 using Heroes.Core.Components.Menues;
+using Heroes.UI.Console.Render.Infrastructure;
 
 namespace Heroes.UI.Console.Render.Common
 {

@@ -6,7 +6,6 @@ namespace Heroes.UI.Console.Render.Common
 {
     internal class TextBoxRender : IComponentRender
     {
-
         public Type ApplicableType => typeof(ITextBoxComponent);
 
         public IRenderedComponent Render(IComponent component, Style style, IEnumerable<IComponentRender> renders)

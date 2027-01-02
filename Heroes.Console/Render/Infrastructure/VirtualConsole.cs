@@ -1,4 +1,5 @@
 ﻿using Heroes.Core.Components.LogicalTree;
+using System.Text;
 
 namespace Heroes.UI.Console.Render;
 
@@ -44,7 +45,6 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
     public RgbColor BackgroundColor { get; set; } = RgbColor.Black;
 
     public RgbColor ForegroundColor { get; set; } = RgbColor.Gray;
-
 
     public IRenderCell this[int col, int row]
     {
@@ -142,5 +142,52 @@ public class VirtualConsole : IRenderedComponent, IColorEngine
                 _buffer[y].Add(new RenderCell(" ", RgbColor.Black, RgbColor.Gray));
             }
         }
+    }
+
+    public List<IRenderedComponent> Children { get; } = new List<IRenderedComponent>();
+
+    public void Render(int OffsetX, int OffsetY)
+    {
+      /*  var _batchBuilder = new StringBuilder(65536);
+        for (int y = 0; y < dto.To.Height; y++)
+        {
+            for (int x = 0; x < dto.To.Width; x++)
+            {
+                var from = dto.From.Width <= x || dto.From.Height <= y
+                    ? new RenderCell("\0", RgbColor.Black, RgbColor.Black)
+                    : dto.From[x, y];
+                var to = dto.To[x, y];
+
+                if (from.BackgroundColor == to.BackgroundColor &&
+                    from.ForegroundColor == to.ForegroundColor &&
+                    from.Character == to.Character)
+                {
+                    continue;
+                }
+
+                var fg = to.ForegroundColor;
+                var bg = to.BackgroundColor;
+                _batchBuilder.Append($"\x1b[{dto.OffsetY + y + 1};{dto.OffsetX + x + 1}H");
+                _batchBuilder.Append($"\x1b[38;2;{fg.R};{fg.G};{fg.B}m");
+                _batchBuilder.Append($"\x1b[48;2;{bg.R};{bg.G};{bg.B}m");
+                _batchBuilder.Append(to.Character);
+            }
+        }
+
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return;
+        }
+        ;
+
+        consoleLock.Wait();
+        try
+        {
+            System.Console.Out.Write(_batchBuilder);
+        }
+        finally
+        {
+            consoleLock.Release();
+        }*/
     }
 }
